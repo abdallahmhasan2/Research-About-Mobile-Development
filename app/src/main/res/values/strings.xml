@@ -1,5 +1,5 @@
 <resources>
     <string name="app_name">DevAtlas</string>
-    <string name="firebase_setup_required_title">App configuration required</string>
-    <string name="firebase_setup_required_message">This Android build does not include the Firebase configuration needed to sign in or use cloud features. Ask the app publisher to configure Firebase and provide an updated build.</string>
+    <string name="firebase_setup_required_title">Firebase setup needed</string>
+    <string name="firebase_setup_required_message">This build doesn't include the Firebase settings required to sign in or use cloud features. Ask the app publisher to configure Firebase and share an updated build.</string>
 </resources>

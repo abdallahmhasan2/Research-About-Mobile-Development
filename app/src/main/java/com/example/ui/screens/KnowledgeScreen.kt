@@ -109,7 +109,7 @@ fun KnowledgeScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("Knowledge Vault", style = MaterialTheme.typography.headlineMedium)
+            Text("Notes and snippets", style = MaterialTheme.typography.headlineMedium)
             Button(
                 onClick = {
                     if (section == 0) {
@@ -179,8 +179,8 @@ fun KnowledgeScreen(
                 Box(Modifier.padding(16.dp)) {
                     EmptyVaultState(
                         icon = Icons.Rounded.Description,
-                        title = "No notes saved",
-                        subtitle = "Write Markdown specs, ADRs, bug logs, or sprint retros with instant templates.",
+                        title = "No notes yet",
+                        subtitle = "Save decisions, meeting notes, and project updates in Markdown.",
                         primaryActionLabel = "Draft an ADR",
                         onPrimaryAction = {
                             editingNote = DevNote(
@@ -231,8 +231,8 @@ fun KnowledgeScreen(
                 Box(Modifier.padding(16.dp)) {
                     EmptyVaultState(
                         icon = Icons.Rounded.Code,
-                        title = "Snippet vault is empty",
-                        subtitle = "Save reusable Kotlin, Python, SQL, TypeScript, or Bash snippets with syntax highlighting and one-tap copy.",
+                        title = "No code snippets yet",
+                        subtitle = "Save reusable code and copy it whenever you need it.",
                         primaryActionLabel = "Add Snippet",
                         onPrimaryAction = { editingSnippet = null; showSnippetSheet = true },
                     )

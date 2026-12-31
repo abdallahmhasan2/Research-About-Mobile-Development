@@ -392,7 +392,7 @@ export default function App() {
       <footer className="border-t border-slate-200 bg-white mb-16 md:mb-0">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500">
           <p>
-            DevAtlas · Indicative benchmarks reflecting typical mid-level app engineering demand and annual compensation across 10 major hiring hubs.
+            About DevAtlas: Explore app-language hiring demand and indicative mid-level pay across 10 major markets. Figures are estimates, not guarantees.
           </p>
           <div className="flex items-center gap-4 shrink-0">
             <button
@@ -400,14 +400,14 @@ export default function App() {
               onClick={handleExportCsv}
               className="text-slate-600 hover:text-blue-700 font-medium underline cursor-pointer whitespace-nowrap"
             >
-              Export CSV
+              Export data
             </button>
             <button
               type="button"
               onClick={() => setAndroidSheetOpen(true)}
               className="text-slate-600 hover:text-blue-700 font-medium underline cursor-pointer whitespace-nowrap"
             >
-              Install Guide
+              Install help
             </button>
           </div>
         </div>

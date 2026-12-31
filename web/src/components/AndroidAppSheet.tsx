@@ -102,7 +102,7 @@ export function AndroidAppSheet({ open, onClose, onNotify }: AndroidAppSheetProp
                 Install DevAtlas
               </h2>
               <p className="text-xs text-slate-500">
-                Full-screen app · Works offline · No app store needed
+                Runs full screen · Works offline · No app store needed
               </p>
             </div>
           </div>
@@ -130,14 +130,14 @@ export function AndroidAppSheet({ open, onClose, onNotify }: AndroidAppSheetProp
               className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-xl transition-colors cursor-pointer"
             >
               <Download className="w-4 h-4" aria-hidden="true" />
-              Install DevAtlas Now
+              Install DevAtlas
             </button>
           ) : (
             <div className="space-y-3">
               {isInIframe && (
                 <div className="p-3.5 rounded-xl bg-blue-50 border border-blue-100 text-xs text-blue-900 leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <span>
-                    To see the browser install button, open DevAtlas directly outside the preview frame.
+                    Open DevAtlas in your browser to use its install option.
                   </span>
                   <a
                     href={appUrl}
@@ -146,7 +146,7 @@ export function AndroidAppSheet({ open, onClose, onNotify }: AndroidAppSheetProp
                     className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-lg whitespace-nowrap shrink-0"
                   >
                     <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                    Open App
+                    Open DevAtlas
                   </a>
                 </div>
               )}
@@ -223,7 +223,7 @@ export function AndroidAppSheet({ open, onClose, onNotify }: AndroidAppSheetProp
           {!isInstalled && (
             <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-3">
               <span className="text-xs text-slate-500 truncate">
-                Need to open this on your phone?
+                Opening DevAtlas on your phone?
               </span>
               <button
                 type="button"
@@ -238,7 +238,7 @@ export function AndroidAppSheet({ open, onClose, onNotify }: AndroidAppSheetProp
                 ) : (
                   <>
                     <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                    Copy App Link
+                    Copy link
                   </>
                 )}
               </button>
@@ -252,7 +252,7 @@ export function AndroidAppSheet({ open, onClose, onNotify }: AndroidAppSheetProp
               onClick={() => setShowDevExport((v) => !v)}
               className="w-full flex items-center justify-between py-1.5 text-xs font-medium text-slate-500 hover:text-slate-800 cursor-pointer"
             >
-              <span>Developer option: Export Flutter source code</span>
+              <span>For developers: export Flutter source</span>
               <ChevronDown
                 className={`w-4 h-4 transition-transform ${showDevExport ? 'rotate-180' : ''}`}
                 aria-hidden="true"

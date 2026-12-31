@@ -113,7 +113,7 @@ fun AuthScreen(
             ) {
                 AsyncImage(
                     model = R.drawable.img_auth_banner,
-                    contentDescription = "DevAtlas workspace illustration",
+                    contentDescription = "DevAtlas workspace",
                     placeholder = previewPainter,
                     error = previewPainter,
                     contentScale = ContentScale.Crop,
@@ -143,14 +143,14 @@ fun AuthScreen(
                     ) {
                         AsyncImage(
                             model = R.drawable.ic_devatlas_logo,
-                            contentDescription = "DevAtlas emblem",
+                            contentDescription = "DevAtlas logo",
                             placeholder = logoPreview,
                             error = logoPreview,
                             modifier = Modifier.size(22.dp).clip(RoundedCornerShape(6.dp)),
                             contentScale = ContentScale.Crop,
                         )
                         Text(
-                            text = "DEVATLAS MOBILE",
+                            text = "DEVATLAS",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.primary,
                         )
@@ -160,14 +160,14 @@ fun AuthScreen(
 
             Spacer(Modifier.height(24.dp))
             Text(
-                text = "Your entire engineering workspace, synced.",
+                text = "Your engineering workspace, all in one place.",
                 style = MaterialTheme.typography.headlineLarge,
                 color = MaterialTheme.colorScheme.onBackground,
                 textAlign = TextAlign.Center,
             )
             Spacer(Modifier.height(10.dp))
             Text(
-                text = "Tasks, Pomodoro focus, Markdown notes, code snippets, dev journal, architecture diagrams, utilities, and AI assistant in one place.",
+                text = "Plan tasks, focus with a timer, keep notes and code, map systems, and get AI help.",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -179,12 +179,12 @@ fun AuthScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                FeatureBadge(Icons.Rounded.TaskAlt, "Tasks & Matrix")
-                FeatureBadge(Icons.Rounded.Timer, "Pomodoro")
-                FeatureBadge(Icons.Rounded.Description, "Notes & ADRs")
+                FeatureBadge(Icons.Rounded.TaskAlt, "Tasks")
+                FeatureBadge(Icons.Rounded.Timer, "Focus timer")
+                FeatureBadge(Icons.Rounded.Description, "Notes")
                 FeatureBadge(Icons.Rounded.Code, "Snippets")
                 FeatureBadge(Icons.Rounded.Hub, "Diagrams")
-                FeatureBadge(Icons.Rounded.AutoAwesome, "AI Assistant")
+                FeatureBadge(Icons.Rounded.AutoAwesome, "AI assistant")
             }
 
             Spacer(Modifier.height(28.dp))
@@ -212,7 +212,7 @@ fun AuthScreen(
             }
             Spacer(Modifier.height(12.dp))
             Text(
-                text = "Private per-account workspace secured with Google Sign-In.",
+                text = "Your workspace is private to your account and protected by Google Sign-In.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,

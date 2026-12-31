@@ -105,8 +105,8 @@ fun AiAssistantScreen(
                     Icon(Icons.Rounded.AutoAwesome, contentDescription = null, tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.size(20.dp))
                 }
                 Column {
-                    Text("DevAtlas AI", style = MaterialTheme.typography.headlineMedium)
-                    Text("Context-aware engineering partner", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("AI assistant", style = MaterialTheme.typography.headlineMedium)
+                    Text("Help with your engineering work", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             if (messages.isNotEmpty()) {
@@ -177,9 +177,9 @@ fun AiAssistantScreen(
                         ) {
                             Icon(Icons.Rounded.AutoAwesome, contentDescription = null, tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.size(32.dp))
                         }
-                        Text("How can I help you ship faster?", style = MaterialTheme.typography.titleLarge)
+                        Text("What are you working on?", style = MaterialTheme.typography.titleLarge)
                         Text(
-                            text = "Try a quick prompt or ask anything about architecture, code, debugging, or planning.",
+                            text = "Choose a suggestion or ask about architecture, code, debugging, or planning.",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -223,7 +223,7 @@ fun AiAssistantScreen(
                 OutlinedTextField(
                     value = input,
                     onValueChange = { input = it },
-                    placeholder = { Text("Ask DevAtlas AI...") },
+                    placeholder = { Text("Ask a question...") },
                     maxLines = 4,
                     shape = RoundedCornerShape(16.dp),
                     modifier = Modifier.weight(1f).testTag("ai_prompt_input"),

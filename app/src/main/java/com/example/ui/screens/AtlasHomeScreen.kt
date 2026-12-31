@@ -131,13 +131,13 @@ fun AtlasHomeScreen(
                         onClick = onOpenSearch,
                         modifier = Modifier.testTag("home_search_button"),
                     ) {
-                        Icon(Icons.Rounded.Search, contentDescription = "Global search")
+                        Icon(Icons.Rounded.Search, contentDescription = "Search workspace")
                     }
                     IconButton(
                         onClick = onOpenSettings,
                         modifier = Modifier.testTag("home_settings_button"),
                     ) {
-                        Icon(Icons.Rounded.Settings, contentDescription = "Settings and account")
+                        Icon(Icons.Rounded.Settings, contentDescription = "Account settings")
                     }
                 }
             }
@@ -153,7 +153,7 @@ fun AtlasHomeScreen(
             ) {
                 AsyncImage(
                     model = R.drawable.img_devatlas_hero,
-                    contentDescription = "DevAtlas topographic workspace banner",
+                    contentDescription = "DevAtlas workspace overview",
                     placeholder = heroPreview,
                     error = heroPreview,
                     contentScale = ContentScale.Crop,
@@ -179,7 +179,7 @@ fun AtlasHomeScreen(
                     verticalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Text(
-                        text = "COMMAND ATLAS",
+                        text = "YOUR WORKSPACE",
                         style = MaterialTheme.typography.labelSmall,
                         color = Color(0xFF2DD4BF),
                     )
@@ -191,7 +191,7 @@ fun AtlasHomeScreen(
                         )
                         Spacer(Modifier.height(4.dp))
                         Text(
-                            text = if (pendingTasks.isEmpty()) "All clear — ready to ship something bold."
+                            text = if (pendingTasks.isEmpty()) "You're all caught up."
                             else "${pendingTasks.size} active task${if (pendingTasks.size == 1) "" else "s"} • ${totalFocusMins}m focused",
                             style = MaterialTheme.typography.bodyMedium,
                             color = Color(0xFFCBD5E1),
@@ -289,10 +289,10 @@ fun AtlasHomeScreen(
                             horizontalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
                             Icon(Icons.Rounded.RocketLaunch, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                            Text("Initialize Your Workspace", style = MaterialTheme.typography.titleLarge)
+                            Text("Set up your workspace", style = MaterialTheme.typography.titleLarge)
                         }
                         Text(
-                            text = "Start from scratch or load sample ADRs, tasks, Kotlin snippets, goals, and an architecture diagram into your private workspace.",
+                            text = "Start fresh or load sample tasks, notes, code snippets, goals, and a diagram.",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -301,13 +301,13 @@ fun AtlasHomeScreen(
                                 onClick = onLoadStarter,
                                 modifier = Modifier.heightIn(min = 48.dp).testTag("load_starter_button"),
                             ) {
-                                Text("Load Starter Kit")
+                                Text("Load sample workspace")
                             }
                             OutlinedButton(
                                 onClick = { onNavigateTab(WorkspaceTab.FOCUS) },
                                 modifier = Modifier.heightIn(min = 48.dp),
                             ) {
-                                Text("Add Task")
+                                Text("Add a task")
                             }
                         }
                     }
@@ -331,7 +331,7 @@ fun AtlasHomeScreen(
                 ) {
                     Icon(Icons.Rounded.Search, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(
-                        text = "Jump to task, ADR, snippet, or ask AI...",
+                        text = "Search tasks, notes, and snippets, or ask the assistant",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.weight(1f),
@@ -354,7 +354,7 @@ fun AtlasHomeScreen(
         // Up Next Focus Task
         if (topTask != null) {
             item {
-                SectionHeader(title = "Up Next", actionLabel = "All Tasks") { onNavigateTab(WorkspaceTab.FOCUS) }
+                SectionHeader(title = "Coming up", actionLabel = "View tasks") { onNavigateTab(WorkspaceTab.FOCUS) }
             }
             item {
                 Surface(
@@ -392,7 +392,7 @@ fun AtlasHomeScreen(
                         ) {
                             Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(4.dp))
-                            Text("Focus")
+                            Text("Focus timer")
                         }
                     }
                 }
@@ -401,7 +401,7 @@ fun AtlasHomeScreen(
 
         // Quick-Launch Tool Deck
         item {
-            SectionHeader(title = "Tool Deck", actionLabel = "Open Hub") { onNavigateTab(WorkspaceTab.TOOLS) }
+            SectionHeader(title = "Tools", actionLabel = "View all") { onNavigateTab(WorkspaceTab.TOOLS) }
         }
         item {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -448,8 +448,8 @@ fun AtlasHomeScreen(
                         Icon(Icons.Rounded.AutoAwesome, contentDescription = null, tint = MaterialTheme.colorScheme.onTertiary)
                     }
                     Column(Modifier.weight(1f)) {
-                        Text("Ask DevAtlas AI", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onTertiaryContainer)
-                        Text("Draft ADRs, break down tasks, or review code using your live workspace context.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.85f))
+                        Text("Ask the AI assistant", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onTertiaryContainer)
+                        Text("Get help with planning, architecture, and code using your workspace context.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onTertiaryContainer.copy(alpha = 0.85f))
                     }
                     Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null, tint = MaterialTheme.colorScheme.onTertiaryContainer)
                 }
@@ -459,7 +459,7 @@ fun AtlasHomeScreen(
         // Recent Notes Preview
         if (notes.isNotEmpty()) {
             item {
-                SectionHeader(title = "Recent Notes", actionLabel = "Vault") { onNavigateTab(WorkspaceTab.VAULT) }
+                SectionHeader(title = "Recent notes", actionLabel = "View notes") { onNavigateTab(WorkspaceTab.VAULT) }
             }
             items(notes.take(3), key = { "hn_${it.id}" }) { note ->
                 Surface(

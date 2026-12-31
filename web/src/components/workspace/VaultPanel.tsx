@@ -125,7 +125,7 @@ export function VaultPanel({
                 type="text"
                 value={noteTitle}
                 onChange={(e) => setNoteTitle(e.target.value)}
-                placeholder="Note or ADR title..."
+                placeholder="Note title"
                 className="flex-1 h-10 px-3 text-sm bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-700"
               />
               <select
@@ -146,7 +146,7 @@ export function VaultPanel({
               value={noteContent}
               onChange={(e) => setNoteContent(e.target.value)}
               rows={3}
-              placeholder="Capture architecture decisions, meeting notes, or debugging logs..."
+              placeholder="Write a note..."
               className="w-full p-3 text-sm bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-700 resize-y"
             />
             <div className="flex justify-end">

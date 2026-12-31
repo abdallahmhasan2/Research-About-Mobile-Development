@@ -40,12 +40,12 @@ export function DemandChart({ languages, selectedCountry, onInspect }: DemandCha
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
         <div>
           <h2 className="text-lg font-semibold text-slate-900">
-            {mode === 'demand' ? 'Relative Job Demand Index' : 'Mid-Level Annual Salary Range'}
+            {mode === 'demand' ? 'Hiring demand' : 'Mid-level annual pay'}
           </h2>
           <p className="text-sm text-slate-500 mt-0.5">
             {selectedCountry
-              ? `${selectedCountry.name} hiring market (${selectedCountry.currency} local pay shown in table)`
-              : 'Global weighted average across 10 major hiring markets (USD equivalent)'}
+              ? `${selectedCountry.name} market · pay shown in ${selectedCountry.currency}`
+              : 'Weighted average across 10 major markets · pay shown in USD'}
           </p>
         </div>
 
@@ -59,7 +59,7 @@ export function DemandChart({ languages, selectedCountry, onInspect }: DemandCha
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Job Demand
+            Demand
           </button>
           <button
             type="button"
@@ -70,14 +70,14 @@ export function DemandChart({ languages, selectedCountry, onInspect }: DemandCha
                 : 'text-slate-600 hover:text-slate-900'
             }`}
           >
-            Salary Range
+            Pay range
           </button>
         </div>
       </div>
 
       {sorted.length === 0 ? (
         <div className="py-12 text-center text-sm text-slate-500">
-          No languages match the current filters. Try clearing your search or choosing All categories.
+          No languages match these filters. Clear your search or choose another category.
         </div>
       ) : (
         <div className="mt-5 space-y-3">
@@ -137,11 +137,11 @@ export function DemandChart({ languages, selectedCountry, onInspect }: DemandCha
       )}
 
       <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-        <span>Click any row to inspect frameworks, pros, cons, and full 10-country pay.</span>
+        <span>Select a row to see frameworks, strengths, trade-offs, and pay by market.</span>
         {mode === 'demand' ? (
-          <span className="font-mono tabular-nums">Index scale: 0–100 relative hiring volume</span>
+          <span className="font-mono tabular-nums">Demand index: 0–100</span>
         ) : (
-          <span className="font-mono tabular-nums">Bars show typical mid-level annual band</span>
+          <span className="font-mono tabular-nums">Bars show typical mid-level annual pay</span>
         )}
       </div>
     </div>

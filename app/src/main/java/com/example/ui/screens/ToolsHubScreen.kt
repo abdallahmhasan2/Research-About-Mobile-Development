@@ -130,14 +130,14 @@ fun ToolsHubScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 item {
-                    Text("Developer Tools", style = MaterialTheme.typography.headlineMedium)
+                    Text("Tools", style = MaterialTheme.typography.headlineMedium)
                     Spacer(Modifier.height(4.dp))
-                    Text("Modular instruments from the DevAtlas desktop suite.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("Useful tools for your day-to-day engineering work.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 item {
                     HubCard(
-                        title = "Dev Journal",
-                        subtitle = "${journalEntries.size} log${if (journalEntries.size == 1) "" else "s"} • Wins, blockers & mood",
+                        title = "Dev journal",
+                        subtitle = "${journalEntries.size} ${if (journalEntries.size == 1) "entry" else "entries"} • Wins, blockers, and mood",
                         icon = Icons.Rounded.Book,
                         tint = MaterialTheme.colorScheme.secondary,
                         onClick = { onSelectTool(com.example.data.ToolDestination.JOURNAL) },
@@ -145,8 +145,8 @@ fun ToolsHubScreen(
                 }
                 item {
                     HubCard(
-                        title = "Diagram Lab",
-                        subtitle = "${diagramNodes.size} node${if (diagramNodes.size == 1) "" else "s"} • Interactive architecture canvas",
+                        title = "Diagrams",
+                        subtitle = "${diagramNodes.size} node${if (diagramNodes.size == 1) "" else "s"} • Map your system architecture",
                         icon = Icons.Rounded.Hub,
                         tint = MaterialTheme.colorScheme.tertiary,
                         onClick = { onSelectTool(com.example.data.ToolDestination.DIAGRAMS) },
@@ -154,8 +154,8 @@ fun ToolsHubScreen(
                 }
                 item {
                     HubCard(
-                        title = "Goals & OKRs",
-                        subtitle = "${goals.size} objective${if (goals.size == 1) "" else "s"} • Milestones & progress bars",
+                        title = "Goals",
+                        subtitle = "${goals.size} ${if (goals.size == 1) "goal" else "goals"} • Track milestones and progress",
                         icon = Icons.Rounded.Flag,
                         tint = MaterialTheme.colorScheme.primary,
                         onClick = { onSelectTool(com.example.data.ToolDestination.GOALS) },
@@ -163,7 +163,7 @@ fun ToolsHubScreen(
                 }
                 item {
                     HubCard(
-                        title = "Dev Utilities",
+                        title = "Utilities",
                         subtitle = "JSON Formatter, Base64, Regex Tester, UUID & Timestamp",
                         icon = Icons.Rounded.Build,
                         tint = MaterialTheme.colorScheme.secondary,
@@ -172,8 +172,8 @@ fun ToolsHubScreen(
                 }
                 item {
                     HubCard(
-                        title = "Job Markets",
-                        subtitle = "10 app languages × 10 countries • Demand & salary benchmarks",
+                        title = "Language markets",
+                        subtitle = "10 languages × 10 markets • Demand and pay estimates",
                         icon = Icons.Rounded.Public,
                         tint = MaterialTheme.colorScheme.primary,
                         onClick = { onSelectTool(com.example.data.ToolDestination.MARKETS) },

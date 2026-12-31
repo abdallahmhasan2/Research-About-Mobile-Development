@@ -124,7 +124,7 @@ fun TasksFocusScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("Tasks & Focus", style = MaterialTheme.typography.headlineMedium)
+            Text("Tasks and focus", style = MaterialTheme.typography.headlineMedium)
             if (selectedSection == 0) {
                 Button(
                     onClick = { editingTask = null; showTaskSheet = true },
@@ -156,7 +156,7 @@ fun TasksFocusScreen(
                 onClick = { selectedSection = 1 },
                 shape = SegmentedButtonDefaults.itemShape(1, 2),
                 icon = { Icon(Icons.Rounded.Timer, contentDescription = null, modifier = Modifier.size(16.dp)) },
-                label = { Text("Pomodoro") },
+                label = { Text("Focus timer") },
                 modifier = Modifier.testTag("segment_pomodoro"),
             )
         }
@@ -191,7 +191,7 @@ fun TasksFocusScreen(
                     EmptyVaultState(
                         icon = Icons.Rounded.TaskAlt,
                         title = "No tasks yet",
-                        subtitle = "Capture sprint tickets, prioritize with the Eisenhower Matrix, and link directly to Pomodoro focus sessions.",
+                        subtitle = "Add a task, set its priority, and start a focused work session.",
                         primaryActionLabel = "Create First Task",
                         onPrimaryAction = { editingTask = null; showTaskSheet = true },
                     )

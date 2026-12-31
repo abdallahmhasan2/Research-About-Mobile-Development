@@ -20,8 +20,8 @@ interface TasksFocusPanelProps {
 
 const MODE_LABELS: Record<TimerMode, string> = {
   FOCUS: 'Focus (25m)',
-  SHORT_BREAK: 'Short Break (5m)',
-  LONG_BREAK: 'Long Break (15m)',
+  SHORT_BREAK: 'Short break (5m)',
+  LONG_BREAK: 'Long break (15m)',
 };
 
 const QUADRANT_LABELS: Record<EisenhowerQuadrant, string> = {
@@ -190,14 +190,14 @@ export function TasksFocusPanel({
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Add a developer task..."
+              placeholder="Add a task..."
               className="flex-1 h-10 px-3 text-sm bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-700"
             />
             <input
               type="text"
               value={tag}
               onChange={(e) => setTag(e.target.value)}
-              placeholder="Tag (e.g. Android)"
+              placeholder="Tag (e.g., Android)"
               className="sm:w-36 h-10 px-3 text-sm bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-700"
             />
           </div>
@@ -231,7 +231,7 @@ export function TasksFocusPanel({
               className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[38px] text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-              Add Task
+              Add task
             </button>
           </div>
         </form>
@@ -253,9 +253,9 @@ export function TasksFocusPanel({
                 {status === 'ALL'
                   ? `All (${tasks.length})`
                   : status === 'TODO'
-                  ? 'To Do'
+                  ? 'To do'
                   : status === 'IN_PROGRESS'
-                  ? 'In Progress'
+                  ? 'In progress'
                   : 'Done'}
               </button>
             ))}
@@ -269,7 +269,7 @@ export function TasksFocusPanel({
         <div className="bg-white border border-slate-200 rounded-lg divide-y divide-slate-100">
           {filtered.length === 0 ? (
             <div className="p-8 text-center text-sm text-slate-500">
-              No tasks in this view. Add one above to get started.
+              No tasks here yet. Add one above to get started.
             </div>
           ) : (
             filtered.map((task) => {
@@ -279,7 +279,7 @@ export function TasksFocusPanel({
                   <button
                     type="button"
                     onClick={() => toggleStatus(task.id)}
-                    aria-label={`Cycle status for ${task.title}`}
+                    aria-label={`Change status for ${task.title}`}
                     className="mt-0.5 text-slate-400 hover:text-blue-700 cursor-pointer shrink-0"
                   >
                     {isDone ? (
@@ -351,7 +351,7 @@ export function TasksFocusPanel({
                   <button
                     type="button"
                     onClick={() => deleteTask(task.id)}
-                    aria-label={`Delete ${task.title}`}
+                    aria-label={`Delete task: ${task.title}`}
                     className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors cursor-pointer shrink-0"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -366,7 +366,7 @@ export function TasksFocusPanel({
       {/* Pomodoro Timer Column */}
       <div className="bg-white border border-slate-200 rounded-lg p-6 space-y-5">
         <div>
-          <h2 className="text-base font-semibold text-slate-900">Focus Timer</h2>
+          <h2 className="text-base font-semibold text-slate-900">Focus timer</h2>
           <p className="text-xs text-slate-500 mt-0.5 font-mono tabular-nums">
             {totalFocusMins} focus mins logged · {sessions.length} sessions
           </p>
@@ -397,13 +397,13 @@ export function TasksFocusPanel({
         </div>
 
         <label className="block text-xs text-slate-600">
-          <span className="block mb-1.5">Link to task</span>
+          <span className="block mb-1.5">Task</span>
           <select
             value={linkedTaskId}
             onChange={(e) => setLinkedTaskId(e.target.value)}
             className="w-full h-9 px-2.5 text-xs font-medium bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-700 cursor-pointer"
           >
-            <option value="">No linked task</option>
+            <option value="">None</option>
             {tasks
               .filter((t) => t.status !== 'DONE')
               .map((t) => (
@@ -446,7 +446,7 @@ export function TasksFocusPanel({
 
         {sessions.length > 0 && (
           <div className="pt-3 border-t border-slate-100">
-            <div className="text-xs font-medium text-slate-500 mb-2">Recent sessions</div>
+            <div className="text-xs font-medium text-slate-500 mb-2">Recent focus sessions</div>
             <ul className="space-y-1.5">
               {sessions.slice(0, 4).map((s) => (
                 <li key={s.id} className="flex items-center justify-between gap-2 text-xs">

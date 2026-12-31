@@ -125,20 +125,20 @@ export function OverviewView({
       {/* Editorial Hero Heading */}
       <section className="pt-2">
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 text-balance max-w-3xl">
-          App Languages & Global Job Demand
+          Choose a language for your next app
         </h1>
         <p className="text-base text-slate-600 mt-3 max-w-2xl leading-relaxed">
-          Compare native mobile, cross-platform, web, and backend programming languages across 10 major hiring countries—including typical mid-level salaries, hiring volume, and where each stack pays best.
+          Compare languages for mobile, web, and backend development across 10 major hiring markets, with hiring demand and typical mid-level pay.
         </p>
       </section>
 
       {/* Clean 4-column hairline-divided summary strip */}
       <section
-        aria-label="Market snapshot"
+        aria-label="Market overview"
         className="grid grid-cols-2 lg:grid-cols-4 border-y border-slate-200 divide-y lg:divide-y-0 lg:divide-x divide-slate-200"
       >
         <div className="py-5 pr-6">
-          <div className="text-xs text-slate-500">Top Hiring Demand</div>
+          <div className="text-xs text-slate-500">Highest hiring demand</div>
           <div className="text-xl font-semibold text-slate-900 mt-1 truncate">
             {topOverall?.shortName ?? 'TypeScript'}
           </div>
@@ -150,7 +150,7 @@ export function OverviewView({
         </div>
 
         <div className="py-5 lg:px-6 pl-4 lg:pl-6">
-          <div className="text-xs text-slate-500">Top Mobile Pick</div>
+          <div className="text-xs text-slate-500">Top mobile choice</div>
           <div className="text-xl font-semibold text-slate-900 mt-1 truncate">
             {topMobile?.shortName ?? 'Swift'}
           </div>
@@ -160,7 +160,7 @@ export function OverviewView({
         </div>
 
         <div className="py-5 pr-6 lg:px-6">
-          <div className="text-xs text-slate-500">Highest Salary Ceiling</div>
+          <div className="text-xs text-slate-500">Highest pay range</div>
           <div className="text-xl font-semibold text-slate-900 mt-1 truncate">
             {topPayLang.shortName}
           </div>
@@ -172,31 +172,31 @@ export function OverviewView({
         </div>
 
         <div className="py-5 pl-4 lg:pl-6">
-          <div className="text-xs text-slate-500">Markets Covered</div>
+          <div className="text-xs text-slate-500">Markets covered</div>
           <div className="text-xl font-semibold font-mono tabular-nums text-slate-900 mt-1">
             {languages.length} × {COUNTRIES.length}
           </div>
           <div className="text-xs text-slate-500 mt-0.5">
-            Languages across countries
+            languages across markets
           </div>
         </div>
       </section>
 
       {/* Filter Toolbar */}
       <section
-        aria-label="Filter languages and countries"
+        aria-label="Filter languages and markets"
         className="flex flex-col lg:flex-row lg:items-center justify-between gap-4"
       >
         <div className="flex flex-wrap items-center gap-3">
           {/* Country dropdown */}
           <label className="inline-flex items-center gap-2 text-sm text-slate-600">
-            <span className="whitespace-nowrap">Market:</span>
+            <span className="whitespace-nowrap">Market</span>
             <select
               value={selectedCountryId}
               onChange={(e) => onSelectCountryId(e.target.value)}
               className="h-9 px-3 text-sm font-medium text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-700 cursor-pointer"
             >
-              <option value="global">All Global (10 Markets)</option>
+              <option value="global">All markets</option>
               {COUNTRIES.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name} ({c.currency})
@@ -237,7 +237,7 @@ export function OverviewView({
             type="search"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Search language or framework..."
+            placeholder="Search languages and frameworks"
             className="w-full h-9 pl-9 pr-3 text-sm bg-white border border-slate-300 rounded-md placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-700"
           />
           {searchQuery && (
@@ -266,17 +266,17 @@ export function OverviewView({
         <div className="bg-white border border-slate-200 rounded-lg p-6 flex flex-col justify-between">
           <div>
             <div className="text-xs font-medium text-blue-700">
-              {selectedCountry ? `${selectedCountry.name} Hiring Brief` : 'Global Career Brief'}
+              {selectedCountry ? `${selectedCountry.name} market` : 'Global overview'}
             </div>
             <h2 className="text-lg font-semibold text-slate-900 mt-1.5 leading-snug">
               {selectedCountry
                 ? selectedCountry.verdictTitle
-                : 'Pick based on target market & platform goal'}
+                : 'Choose a language for your goals'}
             </h2>
             <p className="text-sm text-slate-600 leading-relaxed mt-3">
               {selectedCountry
                 ? selectedCountry.verdictBody
-                : 'TypeScript and Python deliver the broadest job openings worldwide. For mobile apps, Swift pays best in iOS-heavy markets (US, Japan), while Kotlin and Flutter dominate high-growth Android regions (Germany, India, UAE, Brazil).'}
+                : 'TypeScript and Python appear in a wide range of roles. For mobile work, compare local demand and pay for Swift, Kotlin, and Flutter.'}
             </p>
 
             <ul className="mt-5 space-y-2.5 text-sm text-slate-700 border-t border-slate-100 pt-4">
@@ -312,14 +312,14 @@ export function OverviewView({
               onClick={() => onNavigateTab('countries')}
               className="text-sm font-medium text-blue-700 hover:text-blue-800 hover:underline cursor-pointer whitespace-nowrap"
             >
-              Explore by country
+              Explore markets
             </button>
             <button
               type="button"
               onClick={() => onNavigateTab('compare')}
               className="text-sm font-medium text-slate-700 hover:text-slate-900 hover:underline cursor-pointer whitespace-nowrap"
             >
-              Side-by-side compare
+              Compare languages
             </button>
           </div>
         </div>
@@ -330,10 +330,10 @@ export function OverviewView({
         <div className="px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h2 className="text-base font-semibold text-slate-900">
-              Complete Language Comparison Matrix
+              Language comparison
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Showing {sortedTable.length} of {languages.length} languages · Click headers to sort
+              Showing {sortedTable.length} of {languages.length} languages · Select a heading to sort
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
@@ -352,7 +352,7 @@ export function OverviewView({
               className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
-              Export CSV
+              Export data
             </button>
           </div>
         </div>
@@ -371,7 +371,7 @@ export function OverviewView({
                     <ArrowUpDown className="w-3 h-3" aria-hidden="true" />
                   </button>
                 </th>
-                <th className="py-3 px-4 text-left font-medium">Primary Use & Frameworks</th>
+                <th className="py-3 px-4 text-left font-medium">Use and frameworks</th>
                 <th className="py-3 px-4 text-right font-medium">
                   <button
                     type="button"
@@ -398,7 +398,7 @@ export function OverviewView({
                     onClick={() => handleSort('learning')}
                     className="inline-flex items-center gap-1 hover:text-slate-900 cursor-pointer whitespace-nowrap"
                   >
-                    Learning Curve
+                    Learning curve
                     <ArrowUpDown className="w-3 h-3" aria-hidden="true" />
                   </button>
                 </th>
@@ -409,7 +409,7 @@ export function OverviewView({
               {sortedTable.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="py-12 px-4 text-center text-sm text-slate-500">
-                    No matching app languages found.{' '}
+                    No languages match these filters.{' '}
                     <button
                       type="button"
                       onClick={() => {
@@ -418,7 +418,7 @@ export function OverviewView({
                       }}
                       className="text-blue-700 hover:underline font-medium cursor-pointer"
                     >
-                      Reset filters
+                      Clear filters
                     </button>
                   </td>
                 </tr>

@@ -36,17 +36,17 @@ export function CountryExplorerView({
     <div className="space-y-8">
       <section className="pt-2">
         <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-          Job Demand by Country
+          Explore markets
         </h1>
         <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl">
-          Select a hiring market to see which app programming languages dominate local job postings, typical mid-level pay in local currency, and the best choice for mobile versus web careers.
+          Choose a market to compare language demand, typical mid-level pay in local currency, and local career opportunities.
         </p>
       </section>
 
       {/* Country selector strip */}
       <div
         role="tablist"
-        aria-label="Select country"
+        aria-label="Choose a market"
         className="flex flex-wrap gap-2"
       >
         {COUNTRIES.map((c) => {
@@ -88,19 +88,19 @@ export function CountryExplorerView({
 
           <div className="grid grid-cols-2 gap-x-8 gap-y-4 shrink-0 lg:border-l lg:border-slate-200 lg:pl-8">
             <div>
-              <div className="text-xs text-slate-500">Best Overall Stack</div>
+              <div className="text-xs text-slate-500">Top overall language</div>
               <div className="text-lg font-semibold text-slate-900 mt-0.5">
                 {topOverall?.shortName}
               </div>
             </div>
             <div>
-              <div className="text-xs text-slate-500">Best Mobile Pick</div>
+              <div className="text-xs text-slate-500">Top mobile choice</div>
               <div className="text-lg font-semibold text-slate-900 mt-0.5">
                 {topMobile?.shortName}
               </div>
             </div>
             <div className="col-span-2">
-              <div className="text-xs text-slate-500">Major Tech Hubs</div>
+              <div className="text-xs text-slate-500">Major tech hubs</div>
               <div className="text-sm font-medium text-slate-800 mt-0.5">
                 {country.techHubs}
               </div>
@@ -111,7 +111,7 @@ export function CountryExplorerView({
         {/* Local insights row */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
           <div>
-            <h3 className="font-semibold text-slate-900 mb-2">Key Market Drivers</h3>
+            <h3 className="font-semibold text-slate-900 mb-2">What drives demand</h3>
             <ul className="space-y-2 text-slate-700">
               {country.marketHighlights.map((item) => (
                 <li key={item} className="flex gap-2">
@@ -123,11 +123,11 @@ export function CountryExplorerView({
           </div>
           <div className="space-y-3">
             <div>
-              <h3 className="font-semibold text-slate-900">Remote & Work Model</h3>
+              <h3 className="font-semibold text-slate-900">Remote work</h3>
               <p className="text-slate-600 mt-1 leading-relaxed">{country.remoteOutlook}</p>
             </div>
             <div>
-              <h3 className="font-semibold text-slate-900">Relocation & Visa Outlook</h3>
+              <h3 className="font-semibold text-slate-900">Relocation and visas</h3>
               <p className="text-slate-600 mt-1 leading-relaxed">{country.visaAndWorkNote}</p>
             </div>
           </div>
@@ -138,10 +138,10 @@ export function CountryExplorerView({
       <section className="bg-white border border-slate-200 rounded-lg overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-200">
           <h3 className="text-base font-semibold text-slate-900">
-            All 10 Languages Ranked in {country.name}
+            Language demand in {country.name}
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
-            Ordered by local hiring demand index · Mid-level compensation shown in {country.currency}
+            Ranked by local hiring demand · Mid-level pay shown in {country.currency}
           </p>
         </div>
 
@@ -151,9 +151,9 @@ export function CountryExplorerView({
               <tr className="bg-slate-50 text-xs text-slate-600 border-b border-slate-200">
                 <th className="py-3 px-4 text-left font-medium w-12">Rank</th>
                 <th className="py-3 px-4 text-left font-medium">Language</th>
-                <th className="py-3 px-4 text-left font-medium w-56">Relative Demand</th>
-                <th className="py-3 px-4 text-right font-medium">Local Salary Range</th>
-                <th className="py-3 px-4 text-left font-medium">Best Career Track</th>
+                <th className="py-3 px-4 text-left font-medium w-56">Hiring demand</th>
+                <th className="py-3 px-4 text-right font-medium">Local pay range</th>
+                <th className="py-3 px-4 text-left font-medium">Best fit</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">

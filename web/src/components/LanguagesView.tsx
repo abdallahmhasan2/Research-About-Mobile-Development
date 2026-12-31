@@ -29,10 +29,10 @@ export function LanguagesView({
       <section className="flex flex-col md:flex-row md:items-end justify-between gap-4 pt-2">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-            Language Directory
+            Languages
           </h1>
           <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl">
-            Every major language for mobile, web, cross-platform, and backend applications—along with where each shines and which countries hire it most aggressively.
+            Browse languages for mobile, web, and backend development, and see where demand and pay are strongest.
           </p>
         </div>
 
@@ -42,7 +42,7 @@ export function LanguagesView({
             onClick={onOpenCompare}
             className="px-4 py-2 text-xs font-medium text-white bg-blue-700 hover:bg-blue-800 rounded-md transition-colors whitespace-nowrap shrink-0 self-start md:self-auto cursor-pointer"
           >
-            Compare {compareIds.length} Selected
+            Compare {compareIds.length} selected
           </button>
         )}
       </section>
@@ -112,25 +112,25 @@ export function LanguagesView({
 
                 <dl className="mt-5 pt-4 border-t border-slate-100 grid grid-cols-2 gap-y-3 gap-x-4 text-xs">
                   <div>
-                    <dt className="text-slate-500">Top Frameworks</dt>
+                    <dt className="text-slate-500">Popular frameworks</dt>
                     <dd className="text-slate-900 font-medium mt-0.5">
                       {lang.frameworks.slice(0, 3).join(', ')}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-slate-500">Global USD Range</dt>
+                    <dt className="text-slate-500">Global pay range (USD)</dt>
                     <dd className="text-slate-900 font-mono tabular-nums font-medium mt-0.5">
                       {formatUsdRange(lang.globalSalaryUsdMin, lang.globalSalaryUsdMax)}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-slate-500">Learning Curve</dt>
+                    <dt className="text-slate-500">Learning curve</dt>
                     <dd className="text-slate-900 font-medium mt-0.5">
                       {lang.learningDifficulty}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-slate-500">Strongest Markets</dt>
+                    <dt className="text-slate-500">Highest-demand markets</dt>
                     <dd className="text-slate-900 font-medium mt-0.5">
                       {topMarkets.join(', ')}
                     </dd>
@@ -144,7 +144,7 @@ export function LanguagesView({
                   onClick={() => onInspect(lang)}
                   className="text-sm font-medium text-blue-700 hover:text-blue-800 hover:underline cursor-pointer whitespace-nowrap"
                 >
-                  View country breakdown
+                  View market details
                 </button>
                 <button
                   type="button"

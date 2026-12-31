@@ -50,7 +50,7 @@ fun MarketBenchmarksView(modifier: Modifier = Modifier) {
     ) {
         item {
             Text(
-                text = "Compare demand index and mid-level salary bands across 10 major hiring hubs.",
+                text = "Compare language demand and typical mid-level pay across 10 major markets.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -97,7 +97,7 @@ fun MarketBenchmarksView(modifier: Modifier = Modifier) {
                         )
                         Spacer(Modifier.height(6.dp))
                         Text(
-                            text = "Hubs: ${activeCountry.techHubs}",
+                            text = "Tech hubs: ${activeCountry.techHubs}",
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.primary,
                         )

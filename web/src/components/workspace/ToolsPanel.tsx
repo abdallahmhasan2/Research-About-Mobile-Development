@@ -190,7 +190,7 @@ export function ToolsPanel({
 
           {/* Base64 Encoder/Decoder */}
           <div className="bg-white border border-slate-200 rounded-lg p-5 space-y-3">
-            <h3 className="text-sm font-semibold text-slate-900">Base64 Encoder / Decoder</h3>
+            <h3 className="text-sm font-semibold text-slate-900">Base64 converter</h3>
             <textarea
               value={base64Input}
               onChange={(e) => setBase64Input(e.target.value)}
@@ -231,7 +231,7 @@ export function ToolsPanel({
 
           {/* UUID Generator */}
           <div className="bg-white border border-slate-200 rounded-lg p-5 space-y-3">
-            <h3 className="text-sm font-semibold text-slate-900">UUID v4 Generator</h3>
+            <h3 className="text-sm font-semibold text-slate-900">UUID v4 generator</h3>
             <div className="p-3 bg-slate-50 border border-slate-200 rounded-md font-mono text-xs text-slate-900 break-all">
               {uuid}
             </div>
@@ -257,7 +257,7 @@ export function ToolsPanel({
 
           {/* Timestamp Converter */}
           <div className="bg-white border border-slate-200 rounded-lg p-5 space-y-3">
-            <h3 className="text-sm font-semibold text-slate-900">Unix Timestamp Converter</h3>
+            <h3 className="text-sm font-semibold text-slate-900">Unix timestamp converter</h3>
             <input
               type="text"
               value={unixInput}
@@ -283,7 +283,7 @@ export function ToolsPanel({
             className="bg-white border border-slate-200 rounded-lg p-5 space-y-3"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-sm font-semibold text-slate-900">Daily Dev Log</h3>
+              <h3 className="text-sm font-semibold text-slate-900">Daily log</h3>
               <select
                 value={mood}
                 onChange={(e) => setMood(e.target.value as JournalMood)}

@@ -30,10 +30,10 @@ export function WorkspaceView({
       <section className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-2">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-            Developer Workspace
+            Workspace
           </h1>
           <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl">
-            Merged from the DevAtlas Android suite: manage tasks with a Pomodoro focus timer, save notes and code snippets, track goals, and use built-in dev utilities. Data saves locally on this device.
+            Organize tasks, focus with a timer, save notes and code snippets, and track goals. Your workspace is saved on this device.
           </p>
         </div>
 
@@ -46,7 +46,7 @@ export function WorkspaceView({
             }}
             className="px-4 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-md whitespace-nowrap self-start sm:self-auto cursor-pointer"
           >
-            Load Sample Data
+            Load sample workspace
           </button>
         )}
       </section>
@@ -62,7 +62,7 @@ export function WorkspaceView({
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          Tasks & Focus ({workspace.tasks.length})
+          Tasks ({workspace.tasks.length})
         </button>
         <button
           type="button"
@@ -73,7 +73,7 @@ export function WorkspaceView({
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          Knowledge Vault ({workspace.notes.length + workspace.snippets.length})
+          Notes and snippets ({workspace.notes.length + workspace.snippets.length})
         </button>
         <button
           type="button"
@@ -84,7 +84,7 @@ export function WorkspaceView({
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          Dev Tools
+          Tools
         </button>
       </div>
 

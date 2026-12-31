@@ -98,10 +98,10 @@ export function CompareView({
     <div className="space-y-8">
       <section className="pt-2">
         <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-          Side-by-Side Comparison
+          Compare languages
         </h1>
         <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl">
-          Compare up to three app programming languages across job demand, compensation, cross-platform reach, and learning curve—optionally tuned to any country.
+          Compare up to three languages by hiring demand, pay, cross-platform support, and learning curve. Choose a market to tailor the results.
         </p>
       </section>
 
@@ -109,7 +109,7 @@ export function CompareView({
       <section className="bg-white border border-slate-200 rounded-lg p-5 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-medium text-slate-500 mr-1">Quick presets:</span>
+            <span className="text-xs font-medium text-slate-500 mr-1">Start with:</span>
             {COMPARE_PRESETS.map((preset) => (
               <button
                 key={preset.label}
@@ -123,13 +123,13 @@ export function CompareView({
           </div>
 
           <label className="inline-flex items-center gap-2 text-xs text-slate-600 shrink-0">
-            <span>Country lens:</span>
+            <span>Market</span>
             <select
               value={selectedCountryId}
               onChange={(e) => onSelectCountryId(e.target.value)}
               className="h-9 px-3 text-xs font-medium text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-700 cursor-pointer"
             >
-              <option value="global">Global Average</option>
+              <option value="global">All markets</option>
               {COUNTRIES.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name} ({c.currency})
@@ -156,7 +156,7 @@ export function CompareView({
                 onChange={(e) => handleSlotChange(index, e.target.value)}
                 className="w-full h-10 px-3 text-sm font-medium text-slate-900 bg-white border border-slate-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-700 cursor-pointer"
               >
-                <option value="">None (Optional)</option>
+                <option value="">Choose a language</option>
                 {languages.map((l) => (
                   <option key={l.id} value={l.id}>
                     {l.name}
@@ -171,7 +171,7 @@ export function CompareView({
       {selectedLanguages.length === 0 ? (
         <div className="bg-white border border-slate-200 rounded-lg p-12 text-center">
           <p className="text-sm text-slate-600">
-            Select at least two languages above or click a preset to compare them side by side.
+            Choose at least two languages above, or select a suggested group to compare them.
           </p>
         </div>
       ) : (
@@ -180,7 +180,7 @@ export function CompareView({
           <section className="bg-white border border-slate-200 rounded-lg p-6">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
               <h2 className="text-lg font-semibold text-slate-900">
-                Head-to-Head Scorecard
+                Score comparison
               </h2>
               <div className="flex flex-wrap items-center gap-4 text-xs text-slate-700">
                 {selectedLanguages.map((lang, idx) => (
@@ -257,7 +257,7 @@ export function CompareView({
                 <tbody className="divide-y divide-slate-100 align-top">
                   <tr>
                     <td className="py-3.5 px-5 text-xs font-medium text-slate-500">
-                      Job Demand Rating
+                      Hiring demand
                     </td>
                     {selectedLanguages.map((lang) => {
                       const d = country
@@ -274,7 +274,7 @@ export function CompareView({
                   </tr>
                   <tr>
                     <td className="py-3.5 px-5 text-xs font-medium text-slate-500">
-                      Mid-Level Salary
+                      Mid-level pay
                     </td>
                     {selectedLanguages.map((lang) => (
                       <td
@@ -299,7 +299,7 @@ export function CompareView({
                   </tr>
                   <tr>
                     <td className="py-3.5 px-5 text-xs font-medium text-slate-500">
-                      Top Frameworks
+                      Popular frameworks
                     </td>
                     {selectedLanguages.map((lang) => (
                       <td key={lang.id} className="py-3.5 px-5 text-xs text-slate-800 font-medium">
@@ -329,7 +329,7 @@ export function CompareView({
                   </tr>
                   <tr>
                     <td className="py-3.5 px-5 text-xs font-medium text-slate-500">
-                      Startup / Freelance Fit
+                      Startup and freelance fit
                     </td>
                     {selectedLanguages.map((lang) => (
                       <td key={lang.id} className="py-3.5 px-5 text-xs text-slate-700">
@@ -339,7 +339,7 @@ export function CompareView({
                   </tr>
                   <tr>
                     <td className="py-3.5 px-5 text-xs font-medium text-slate-500">
-                      Strongest Hiring Countries
+                      Highest-demand markets
                     </td>
                     {selectedLanguages.map((lang) => {
                       const top3 = [...COUNTRIES]
@@ -359,7 +359,7 @@ export function CompareView({
                   </tr>
                   <tr>
                     <td className="py-3.5 px-5 text-xs font-medium text-slate-500">
-                      Best Career Verdict
+                      Best fit
                     </td>
                     {selectedLanguages.map((lang) => (
                       <td

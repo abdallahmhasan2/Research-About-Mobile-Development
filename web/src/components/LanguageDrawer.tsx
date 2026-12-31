@@ -77,7 +77,7 @@ export function LanguageDrawer({
           {/* Compact stats row */}
           <div className="grid grid-cols-3 border-y border-slate-200 py-4 gap-4">
             <div>
-              <div className="text-xs text-slate-500">Global Demand</div>
+              <div className="text-xs text-slate-500">Global demand</div>
               <div className="text-base font-semibold font-mono tabular-nums text-slate-900 mt-1">
                 {language.globalDemandIndex}/100
               </div>
@@ -86,14 +86,14 @@ export function LanguageDrawer({
               </div>
             </div>
             <div>
-              <div className="text-xs text-slate-500">USD Mid-Level</div>
+              <div className="text-xs text-slate-500">Mid-level pay (USD)</div>
               <div className="text-base font-semibold font-mono tabular-nums text-slate-900 mt-1">
                 {formatUsdRange(language.globalSalaryUsdMin, language.globalSalaryUsdMax)}
               </div>
-              <div className="text-xs text-slate-600 mt-0.5">Across 10 hubs</div>
+              <div className="text-xs text-slate-600 mt-0.5">Across 10 markets</div>
             </div>
             <div>
-              <div className="text-xs text-slate-500">Learning Curve</div>
+              <div className="text-xs text-slate-500">Learning curve</div>
               <div className="text-base font-semibold text-slate-900 mt-1">
                 {language.learningDifficulty}
               </div>
@@ -106,19 +106,19 @@ export function LanguageDrawer({
           {/* Core details */}
           <div className="space-y-2 text-sm">
             <div className="flex flex-col sm:flex-row sm:gap-4 py-1.5 border-b border-slate-100">
-              <span className="text-slate-500 w-36 shrink-0">Key Frameworks</span>
+              <span className="text-slate-500 w-36 shrink-0">Popular frameworks</span>
               <span className="text-slate-900 font-medium">{language.frameworks.join(', ')}</span>
             </div>
             <div className="flex flex-col sm:flex-row sm:gap-4 py-1.5 border-b border-slate-100">
-              <span className="text-slate-500 w-36 shrink-0">Target Platforms</span>
+              <span className="text-slate-500 w-36 shrink-0">Supported platforms</span>
               <span className="text-slate-900">{language.platforms}</span>
             </div>
             <div className="flex flex-col sm:flex-row sm:gap-4 py-1.5 border-b border-slate-100">
-              <span className="text-slate-500 w-36 shrink-0">Top Industries</span>
+              <span className="text-slate-500 w-36 shrink-0">Common industries</span>
               <span className="text-slate-900">{language.topIndustries.join(', ')}</span>
             </div>
             <div className="flex flex-col sm:flex-row sm:gap-4 py-1.5">
-              <span className="text-slate-500 w-36 shrink-0">Best For</span>
+              <span className="text-slate-500 w-36 shrink-0">Best for</span>
               <span className="text-slate-900">{language.bestFor}</span>
             </div>
           </div>
@@ -158,9 +158,9 @@ export function LanguageDrawer({
               <table className="w-full text-sm border-collapse">
                 <thead>
                   <tr className="bg-slate-50 text-slate-600 text-xs border-b border-slate-200">
-                    <th className="py-2.5 px-3 text-left font-medium">Country</th>
+                    <th className="py-2.5 px-3 text-left font-medium">Market</th>
                     <th className="py-2.5 px-3 text-right font-medium">Demand</th>
-                    <th className="py-2.5 px-3 text-right font-medium">Local Salary</th>
+                    <th className="py-2.5 px-3 text-right font-medium">Local pay</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">

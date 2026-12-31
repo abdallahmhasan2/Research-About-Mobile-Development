@@ -13,20 +13,20 @@ sealed interface UiState<out T> {
 }
 
 enum class WorkspaceTab(val label: String) {
-    ATLAS("Atlas"),
-    FOCUS("Focus"),
-    VAULT("Vault"),
+    ATLAS("Home"),
+    FOCUS("Tasks"),
+    VAULT("Notes"),
     TOOLS("Tools"),
-    AI("AI"),
+    AI("Assistant"),
 }
 
 enum class ToolDestination(val label: String) {
     HUB("Tools"),
-    JOURNAL("Journal"),
+    JOURNAL("Dev journal"),
     DIAGRAMS("Diagrams"),
     GOALS("Goals"),
-    UTILITIES("Dev Utils"),
-    MARKETS("Job Markets"),
+    UTILITIES("Utilities"),
+    MARKETS("Language markets"),
 }
 
 enum class TaskStatus(val label: String) {

@@ -22,7 +22,7 @@ const ITEMS: Array<{
 export function BottomNav({ activeTab, onSelectTab, compareCount }: BottomNavProps) {
   return (
     <nav
-      aria-label="Mobile bottom navigation"
+      aria-label="Main navigation"
       className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 pb-[env(safe-area-inset-bottom)]"
     >
       <div className="grid grid-cols-5 h-16">
