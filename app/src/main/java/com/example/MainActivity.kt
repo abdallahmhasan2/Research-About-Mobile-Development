@@ -1,5 +1,6 @@
 package com.example
 
+import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -20,8 +21,10 @@ import com.example.data.DevAtlasAiRepository
 import com.example.data.DevAtlasRepository
 import com.example.data.PreferencesManager
 import com.example.data.configureAppCheck
+import com.example.data.initializeDefaultFirebaseApp
 import com.example.ui.DevAtlasApp
 import com.example.ui.screens.AuthScreen
+import com.example.ui.screens.FirebaseSetupRequiredScreen
 import com.example.ui.theme.DevAtlasTheme
 import com.example.viewmodel.DevAtlasViewModel
 import com.google.firebase.Firebase
@@ -32,23 +35,41 @@ import com.google.firebase.firestore.FirebaseFirestore
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Configure App Check with launch intent before any UI, ViewModels, or Firebase operations
-        configureAppCheck(this, intent)
+        // Initialize Firebase and configure App Check before composing the UI.
+        val firebaseApp = initializeDefaultFirebaseApp(this)
+        configureAppCheck(this, intent, firebaseApp)
         enableEdgeToEdge()
         setContent {
-            AppRoot()
+            AppRoot(firebaseConfigured = firebaseApp != null)
         }
     }
 }
 
 @Composable
-private fun AppRoot() {
+private fun AppRoot(firebaseConfigured: Boolean) {
     val context = LocalContext.current
     val prefsManager = remember(context) { PreferencesManager(context.applicationContext) }
     val prefs by prefsManager.prefsFlow.collectAsStateWithLifecycle(
         initialValue = com.example.data.DevAtlasPrefs()
     )
 
+    DevAtlasTheme(darkTheme = prefs.darkTheme) {
+        if (!firebaseConfigured) {
+            FirebaseSetupRequiredScreen()
+        } else {
+            FirebaseConfiguredApp(
+                context = context,
+                prefsManager = prefsManager,
+            )
+        }
+    }
+}
+
+@Composable
+private fun FirebaseConfiguredApp(
+    context: Context,
+    prefsManager: PreferencesManager,
+) {
     var currentUser by remember { mutableStateOf(Firebase.auth.currentUser) }
     DisposableEffect(Unit) {
         val listener = FirebaseAuth.AuthStateListener { auth ->
@@ -58,37 +79,35 @@ private fun AppRoot() {
         onDispose { Firebase.auth.removeAuthStateListener(listener) }
     }
 
-    DevAtlasTheme(darkTheme = prefs.darkTheme) {
-        val user = currentUser
-        if (user == null) {
-            AuthScreen(onAuthSuccess = { currentUser = Firebase.auth.currentUser })
-        } else {
-            val uid = user.uid
-            key(uid) {
-                val db = remember(context) {
-                    FirebaseFirestore.getInstance(
-                        context.applicationContext.getString(R.string.firestore_database_id)
-                    )
-                }
-                val viewModel: DevAtlasViewModel = viewModel(
-                    key = uid,
-                    factory = viewModelFactory {
-                        initializer {
-                            DevAtlasViewModel(
-                                repository = DevAtlasRepository(db),
-                                aiRepository = DevAtlasAiRepository(),
-                                prefsManager = prefsManager,
-                            )
-                        }
-                    },
-                )
-                DevAtlasApp(
-                    viewModel = viewModel,
-                    displayName = user.displayName.orEmpty(),
-                    email = user.email.orEmpty(),
-                    onSignedOut = { currentUser = null },
+    val user = currentUser
+    if (user == null) {
+        AuthScreen(onAuthSuccess = { currentUser = Firebase.auth.currentUser })
+    } else {
+        val uid = user.uid
+        key(uid) {
+            val db = remember(context) {
+                FirebaseFirestore.getInstance(
+                    context.applicationContext.getString(R.string.firestore_database_id)
                 )
             }
+            val viewModel: DevAtlasViewModel = viewModel(
+                key = uid,
+                factory = viewModelFactory {
+                    initializer {
+                        DevAtlasViewModel(
+                            repository = DevAtlasRepository(db),
+                            aiRepository = DevAtlasAiRepository(),
+                            prefsManager = prefsManager,
+                        )
+                    }
+                },
+            )
+            DevAtlasApp(
+                viewModel = viewModel,
+                displayName = user.displayName.orEmpty(),
+                email = user.email.orEmpty(),
+                onSignedOut = { currentUser = null },
+            )
         }
     }
 }
