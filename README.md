@@ -22,7 +22,7 @@ Market figures are illustrative benchmarks for educational use. Demand and salar
 
 - **Android:** JDK 21, Android SDK Platform 37.0, Build Tools 37.0.0, and Gradle 9.3.1. The repository has Gradle wrapper properties but does not include the wrapper scripts or JAR, so install Gradle 9.3.1 or use Android Studio configured with that version.
 - **Web:** Node.js 20.19+ (CI uses Node.js 24) and npm.
-- **Firestore rules tests:** Node.js 24.12+ and JDK 21; the Firebase CLI downloads the emulator on first run.
+- **Firestore rules tests:** Node.js 24.12+ and JDK 25; the Firebase CLI downloads the emulator on first run.
 
 ## Build and test Android
 
