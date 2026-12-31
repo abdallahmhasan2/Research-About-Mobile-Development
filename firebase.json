@@ -1,7 +1,7 @@
 {
   "firestore": [
     {
-      "database": "ai-studio-android-devatlas-c996b90c-cd0a-4239-9cef-c033aeff5e0d",
+      "database": "(default)",
       "rules": "firestore.rules"
     }
   ],

@@ -1,8 +1,20 @@
 import { useEffect, useState } from 'react';
 
-interface BeforeInstallPromptEvent extends Event {
+export interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
+}
+
+export async function promptForInstall(
+  event: BeforeInstallPromptEvent,
+  onConsumed: () => void,
+): Promise<boolean> {
+  try {
+    await event.prompt();
+    return (await event.userChoice).outcome === 'accepted';
+  } finally {
+    onConsumed();
+  }
 }
 
 export function usePWAInstall() {
@@ -41,12 +53,13 @@ export function usePWAInstall() {
   }, []);
 
   const install = async () => {
-    if (!deferredPrompt) return false;
-    await deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    if (outcome === 'accepted') {
+    const prompt = deferredPrompt;
+    if (!prompt) return false;
+    const accepted = await promptForInstall(prompt, () => {
+      setDeferredPrompt((current) => current === prompt ? null : current);
+    });
+    if (accepted) {
       setIsInstalled(true);
-      setDeferredPrompt(null);
       return true;
     }
     return false;

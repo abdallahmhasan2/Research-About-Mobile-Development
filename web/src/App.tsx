@@ -200,9 +200,13 @@ export default function App() {
 
   const handleInstallClick = async () => {
     if (isInstallable) {
-      const accepted = await install();
-      if (accepted) {
-        showToast('DevAtlas installed to your device');
+      try {
+        const accepted = await install();
+        if (accepted) {
+          showToast('DevAtlas installed to your device');
+        }
+      } catch {
+        showToast('Unable to install DevAtlas. Try your browser menu instead.');
       }
       return;
     }

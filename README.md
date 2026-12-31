@@ -22,6 +22,7 @@ Market figures are illustrative benchmarks for educational use. Demand and salar
 
 - **Android:** JDK 21, Android SDK Platform 37.0, Build Tools 37.0.0, and Gradle 9.3.1. The repository has Gradle wrapper properties but does not include the wrapper scripts or JAR, so install Gradle 9.3.1 or use Android Studio configured with that version.
 - **Web:** Node.js 20.19+ (CI uses Node.js 24) and npm.
+- **Firestore rules tests:** Node.js 24.12+ and JDK 21; the Firebase CLI downloads the emulator on first run.
 
 ## Build and test Android
 
@@ -48,6 +49,13 @@ gradle --no-daemon :app:installDebug
 For Firebase-enabled local builds, place the Firebase Android configuration for application ID `com.aistudio.devatlas.kvrpmq` at `app/google-services.json`. Keep this file local and do not commit it. The Android app can build without it, but displays a Firebase setup-required screen at launch until a default Firebase app is configured.
 
 The tracked `app/src/main/res/values/firebase_applet_config.xml` contains app resource settings, including the default Firestore database ID and reCAPTCHA site key; it is not a place for private credentials. The root `.env` is also local-only and is ignored by Git; `.env.example` contains placeholders for the Android Secrets Gradle Plugin properties. Never commit private credentials, service-account keys, or production signing keys.
+
+The Firestore rules test uses the local emulator. From the repository root, install its dependencies and run:
+
+```bash
+npm ci
+npm run test:firestore
+```
 
 ## Develop and build the web app
 
@@ -77,7 +85,7 @@ gradle/               Version catalog and wrapper configuration
 web/                  React/TypeScript website and PWA
   public/              Website icons and static assets
   src/                 Website UI, data, and utilities
-.github/workflows/       GitHub Pages deployment and release builds
+.github/workflows/       Validation, GitHub Pages deployment, and release builds
 firebase.json            Firebase CLI configuration
 firebase-blueprint.json  Firebase setup blueprint
 firestore.rules          Firestore security rules

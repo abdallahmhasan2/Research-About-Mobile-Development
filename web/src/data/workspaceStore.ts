@@ -51,7 +51,7 @@ export function createSampleWorkspace(): WorkspaceData {
         id: 'note-1',
         title: 'ADR-01: Shared Data Schema Across Web & Android',
         content:
-          'Keep language benchmarks and country demand indices synchronized between src/data/marketData.ts (Web PWA) and app/src/main/java/com/example/data/MarketData.kt (Kotlin Compose).',
+          'Keep language benchmarks and country demand indices synchronized between web/src/data/marketData.ts (Web PWA) and app/src/main/java/com/example/data/MarketBenchmarksData.kt (Kotlin Compose).',
         category: 'ADR',
         tags: ['architecture', 'mobile'],
         pinned: true,

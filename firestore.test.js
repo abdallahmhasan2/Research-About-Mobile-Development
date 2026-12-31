@@ -3,6 +3,7 @@ const {
   assertFails,
   assertSucceeds,
 } = require("@firebase/rules-unit-testing");
+const assert = require("node:assert/strict");
 const { test, before, after, beforeEach } = require("node:test");
 const fs = require("node:fs");
 
@@ -38,6 +39,20 @@ beforeEach(async () => {
   if (testEnv) {
     await testEnv.clearFirestore();
   }
+});
+
+test("Firebase CLI deploys rules to the default Firestore database", () => {
+  const firebaseConfig = JSON.parse(fs.readFileSync("./firebase.json", "utf8"));
+  const androidConfig = fs.readFileSync(
+    "./app/src/main/res/values/firebase_applet_config.xml",
+    "utf8"
+  );
+  const androidDatabaseId = androidConfig.match(
+    /<string name="firestore_database_id"[^>]*>([^<]+)<\/string>/
+  )?.[1];
+
+  assert.equal(androidDatabaseId, "(default)");
+  assert.equal(firebaseConfig.firestore[0].database, androidDatabaseId);
 });
 
 function nowPast(ms = 1000) {
