@@ -93,7 +93,7 @@ export function AndroidAppSheet({ open, onClose, onNotify }: AndroidAppSheetProp
         <div className="px-6 py-4 flex items-center justify-between gap-4 border-b border-slate-100">
           <div className="flex items-center gap-3">
             <img
-              src="/icon.svg"
+              src="./icon.svg"
               alt="DevAtlas app icon"
               className="w-10 h-10 rounded-xl shrink-0"
             />

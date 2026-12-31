@@ -3,6 +3,15 @@ import {registerSW} from 'virtual:pwa-register';
 import App from './App.tsx';
 import './index.css';
 
-registerSW({immediate: true});
+if (import.meta.env.PROD) {
+  registerSW({immediate: true});
+} else if ('serviceWorker' in navigator) {
+  // Remove any previously registered dev service worker that can interfere with Vite dev client
+  navigator.serviceWorker.getRegistrations().then((registrations) => {
+    for (const registration of registrations) {
+      registration.unregister();
+    }
+  });
+}
 
 createRoot(document.getElementById('root')!).render(<App />);

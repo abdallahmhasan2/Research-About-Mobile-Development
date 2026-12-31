@@ -29,6 +29,22 @@ function readInitialState() {
     }
   })();
 
+  const validCategories: Array<'All' | AppCategory> = [
+    'All',
+    'Native Mobile',
+    'Cross-Platform',
+    'Web & Full-Stack',
+    'Backend & Enterprise',
+  ];
+
+  const isValidCountry = (id: unknown): id is string =>
+    typeof id === 'string' &&
+    (id === 'global' || COUNTRIES.some((country) => country.id === id));
+
+  const isValidCategory = (cat: unknown): cat is 'All' | AppCategory =>
+    typeof cat === 'string' &&
+    validCategories.includes(cat as 'All' | AppCategory);
+
   const tabParam = params.get('tab');
   const activeTab: ActiveTab =
     tabParam && VALID_TABS.includes(tabParam as ActiveTab)
@@ -36,17 +52,18 @@ function readInitialState() {
       : VALID_TABS.includes(saved.activeTab) ? saved.activeTab : 'overview';
 
   const countryParam = params.get('country');
-  const selectedCountryId =
-    countryParam && (COUNTRIES.some((country) => country.id === countryParam) || countryParam === 'global')
-      ? countryParam
-      : saved.selectedCountryId ?? 'global';
+  const selectedCountryId = isValidCountry(countryParam)
+    ? countryParam
+    : isValidCountry(saved.selectedCountryId)
+    ? saved.selectedCountryId
+    : 'global';
 
   const categoryParam = params.get('category');
-  const validCategories = ['All', 'Native Mobile', 'Cross-Platform', 'Web & Full-Stack', 'Backend & Enterprise'];
-  const selectedCategory =
-    categoryParam && validCategories.includes(categoryParam)
-      ? (categoryParam as 'All' | AppCategory)
-      : saved.selectedCategory ?? 'All';
+  const selectedCategory: 'All' | AppCategory = isValidCategory(categoryParam)
+    ? categoryParam
+    : isValidCategory(saved.selectedCategory)
+    ? saved.selectedCategory
+    : 'All';
 
   const compareParam = params.get('compare');
   const compareIds =
@@ -98,7 +115,11 @@ export default function App() {
       compareIds,
     };
 
-    window.localStorage.setItem('devatlas-state', JSON.stringify(state));
+    try {
+      window.localStorage.setItem('devatlas-state', JSON.stringify(state));
+    } catch {
+      // Ignore storage quota or privacy-mode errors
+    }
 
     const params = new URLSearchParams({
       tab: activeTab,
@@ -120,12 +141,21 @@ export default function App() {
       const category = params.get('category');
       const compare = params.get('compare');
 
+      const validCategories: Array<'All' | AppCategory> = [
+        'All',
+        'Native Mobile',
+        'Cross-Platform',
+        'Web & Full-Stack',
+        'Backend & Enterprise',
+      ];
       if (tab && VALID_TABS.includes(tab as ActiveTab)) setActiveTab(tab as ActiveTab);
-      if (country) {
+      if (country && (country === 'global' || COUNTRIES.some((c) => c.id === country))) {
         setSelectedCountryId(country);
         if (country !== 'global') setExplorerCountryId(country);
       }
-      if (category) setSelectedCategory(category as 'All' | AppCategory);
+      if (category && validCategories.includes(category as 'All' | AppCategory)) {
+        setSelectedCategory(category as 'All' | AppCategory);
+      }
       if (params.has('q')) setSearchQuery(params.get('q') ?? '');
       if (compare !== null) {
         setCompareIds(compare.split(',').filter((id) => LANGUAGES.some((language) => language.id === id)).slice(0, 3));
@@ -152,7 +182,8 @@ export default function App() {
         showToast('Copy the address from your browser');
       }
     } catch (error) {
-      if ((error as DOMException).name !== 'AbortError') {
+      const name = error && typeof error === 'object' && 'name' in error ? (error as { name?: string }).name : '';
+      if (name !== 'AbortError') {
         showToast('Unable to share this view');
       }
     }
