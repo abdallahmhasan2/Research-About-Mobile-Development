@@ -1,4 +1,4 @@
-import { Download } from 'lucide-react';
+import { Download, Share2 } from 'lucide-react';
 import { ActiveTab } from '../types';
 
 interface TopBarProps {
@@ -6,6 +6,7 @@ interface TopBarProps {
   onSelectTab: (tab: ActiveTab) => void;
   onInstallClick: () => void;
   onExportCsv: () => void;
+  onShareView: () => void;
   isInstalled: boolean;
   compareCount: number;
 }
@@ -22,6 +23,7 @@ export function TopBar({
   onSelectTab,
   onInstallClick,
   onExportCsv,
+  onShareView,
   isInstalled,
   compareCount,
 }: TopBarProps) {
@@ -65,7 +67,15 @@ export function TopBar({
         </nav>
 
         {/* Zone 3: Primary action — Universal Install App (or Export CSV when already installed) */}
-        <div className="flex items-center shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={onShareView}
+            aria-label="Share current view"
+            className="inline-flex items-center justify-center w-10 h-10 text-slate-600 border border-slate-200 hover:border-slate-300 hover:bg-slate-50 rounded-full transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700"
+          >
+            <Share2 className="w-4 h-4" aria-hidden="true" />
+          </button>
           {isInstalled ? (
             <button
               type="button"

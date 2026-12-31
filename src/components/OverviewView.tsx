@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpDown, Search, Check, Plus, Download } from 'lucide-react';
+import { ArrowUpDown, Search, Check, Plus, Download, X } from 'lucide-react';
 import {
   CATEGORY_OPTIONS,
   COUNTRIES,
@@ -240,6 +240,16 @@ export function OverviewView({
             placeholder="Search language or framework..."
             className="w-full h-9 pl-9 pr-3 text-sm bg-white border border-slate-300 rounded-md placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-700"
           />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => onSearchChange('')}
+              aria-label="Clear search"
+              className="absolute right-2 top-1/2 -translate-y-1/2 min-h-[28px] min-w-[28px] flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-full"
+            >
+              <X className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          )}
         </div>
       </section>
 

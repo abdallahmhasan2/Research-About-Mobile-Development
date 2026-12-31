@@ -17,6 +17,54 @@ import { LanguageDrawer } from './components/LanguageDrawer';
 import { AndroidAppSheet } from './components/AndroidAppSheet';
 import { useOnlineStatus, usePWAInstall } from './hooks/usePWAInstall';
 
+const VALID_TABS: ActiveTab[] = ['overview', 'languages', 'countries', 'compare'];
+
+function readInitialState() {
+  const params = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+  const saved = (() => {
+    try {
+      return JSON.parse(window.localStorage.getItem('devatlas-state') ?? '{}');
+    } catch {
+      return {};
+    }
+  })();
+
+  const tabParam = params.get('tab');
+  const activeTab: ActiveTab =
+    tabParam && VALID_TABS.includes(tabParam as ActiveTab)
+      ? (tabParam as ActiveTab)
+      : VALID_TABS.includes(saved.activeTab) ? saved.activeTab : 'overview';
+
+  const countryParam = params.get('country');
+  const selectedCountryId =
+    countryParam && (COUNTRIES.some((country) => country.id === countryParam) || countryParam === 'global')
+      ? countryParam
+      : saved.selectedCountryId ?? 'global';
+
+  const categoryParam = params.get('category');
+  const validCategories = ['All', 'Native Mobile', 'Cross-Platform', 'Web & Full-Stack', 'Backend & Enterprise'];
+  const selectedCategory =
+    categoryParam && validCategories.includes(categoryParam)
+      ? (categoryParam as 'All' | AppCategory)
+      : saved.selectedCategory ?? 'All';
+
+  const compareParam = params.get('compare');
+  const compareIds =
+    compareParam !== null
+      ? compareParam.split(',').filter((id) => LANGUAGES.some((language) => language.id === id)).slice(0, 3)
+      : Array.isArray(saved.compareIds)
+      ? saved.compareIds.filter((id: string) => LANGUAGES.some((language) => language.id === id)).slice(0, 3)
+      : ['swift', 'kotlin', 'dart'];
+
+  return {
+    activeTab,
+    selectedCountryId,
+    selectedCategory,
+    searchQuery: params.get('q') ?? saved.searchQuery ?? '',
+    compareIds,
+  };
+}
+
 function escapeCsvCell(value: string | number): string {
   const str = String(value);
   if (str.includes(',') || str.includes('"') || str.includes('\n')) {
@@ -26,17 +74,89 @@ function escapeCsvCell(value: string | number): string {
 }
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<ActiveTab>('overview');
-  const [selectedCountryId, setSelectedCountryId] = useState<string>('global');
-  const [explorerCountryId, setExplorerCountryId] = useState<string>('us');
-  const [selectedCategory, setSelectedCategory] = useState<'All' | AppCategory>('All');
-  const [searchQuery, setSearchQuery] = useState<string>('');
-  const [compareIds, setCompareIds] = useState<string[]>(['swift', 'kotlin', 'dart']);
+  const initialState = readInitialState();
+  const [activeTab, setActiveTab] = useState<ActiveTab>(initialState.activeTab);
+  const [selectedCountryId, setSelectedCountryId] = useState<string>(initialState.selectedCountryId);
+  const [explorerCountryId, setExplorerCountryId] = useState<string>(
+    initialState.selectedCountryId === 'global' ? 'us' : initialState.selectedCountryId
+  );
+  const [selectedCategory, setSelectedCategory] = useState<'All' | AppCategory>(initialState.selectedCategory);
+  const [searchQuery, setSearchQuery] = useState<string>(initialState.searchQuery);
+  const [compareIds, setCompareIds] = useState<string[]>(initialState.compareIds);
   const [inspectedLanguage, setInspectedLanguage] = useState<LanguageRecord | null>(null);
   const [androidSheetOpen, setAndroidSheetOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const isOnline = useOnlineStatus();
   const { isInstallable, isInstalled, install } = usePWAInstall();
+
+  useEffect(() => {
+    const state = {
+      activeTab,
+      selectedCountryId,
+      selectedCategory,
+      searchQuery,
+      compareIds,
+    };
+
+    window.localStorage.setItem('devatlas-state', JSON.stringify(state));
+
+    const params = new URLSearchParams({
+      tab: activeTab,
+      country: selectedCountryId,
+      category: selectedCategory,
+      compare: compareIds.join(','),
+    });
+    if (searchQuery.trim()) {
+      params.set('q', searchQuery.trim());
+    }
+    window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#${params.toString()}`);
+  }, [activeTab, selectedCountryId, selectedCategory, searchQuery, compareIds]);
+
+  useEffect(() => {
+    const restoreHash = () => {
+      const params = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+      const tab = params.get('tab');
+      const country = params.get('country');
+      const category = params.get('category');
+      const compare = params.get('compare');
+
+      if (tab && VALID_TABS.includes(tab as ActiveTab)) setActiveTab(tab as ActiveTab);
+      if (country) {
+        setSelectedCountryId(country);
+        if (country !== 'global') setExplorerCountryId(country);
+      }
+      if (category) setSelectedCategory(category as 'All' | AppCategory);
+      if (params.has('q')) setSearchQuery(params.get('q') ?? '');
+      if (compare !== null) {
+        setCompareIds(compare.split(',').filter((id) => LANGUAGES.some((language) => language.id === id)).slice(0, 3));
+      }
+    };
+    window.addEventListener('hashchange', restoreHash);
+    return () => window.removeEventListener('hashchange', restoreHash);
+  }, []);
+
+  const handleShareView = async () => {
+    const shareData = {
+      title: 'DevAtlas',
+      text: 'Explore app language demand and salary benchmarks.',
+      url: window.location.href,
+    };
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+        showToast('View shared');
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast('Share link copied');
+      } else {
+        showToast('Copy the address from your browser');
+      }
+    } catch (error) {
+      if ((error as DOMException).name !== 'AbortError') {
+        showToast('Unable to share this view');
+      }
+    }
+  };
 
   const handleInstallClick = async () => {
     if (isInstallable) {
@@ -160,6 +280,7 @@ export default function App() {
         onSelectTab={setActiveTab}
         onInstallClick={handleInstallClick}
         onExportCsv={handleExportCsv}
+        onShareView={handleShareView}
         isInstalled={isInstalled}
         compareCount={compareIds.length}
       />
