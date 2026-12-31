@@ -1,0 +1,6 @@
+{
+  "name": "DevAtlas",
+  "description": "Compare app programming languages, frameworks, salaries, and job market demand across 10 major countries.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
