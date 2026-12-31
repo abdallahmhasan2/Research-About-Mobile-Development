@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpDown, Search, Check, Plus } from 'lucide-react';
+import { ArrowUpDown, Search, Check, Plus, Download } from 'lucide-react';
 import {
   CATEGORY_OPTIONS,
   COUNTRIES,
@@ -22,6 +22,7 @@ interface OverviewViewProps {
   compareIds: string[];
   onToggleCompare: (id: string) => void;
   onNavigateTab: (tab: ActiveTab) => void;
+  onExportCsv: () => void;
 }
 
 type SortKey = 'name' | 'demand' | 'salary' | 'learning';
@@ -38,6 +39,7 @@ export function OverviewView({
   compareIds,
   onToggleCompare,
   onNavigateTab,
+  onExportCsv,
 }: OverviewViewProps) {
   const [sortKey, setSortKey] = useState<SortKey>('demand');
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc');
@@ -324,15 +326,25 @@ export function OverviewView({
               Showing {sortedTable.length} of {languages.length} languages · Click headers to sort
             </p>
           </div>
-          {compareIds.length > 0 && (
+          <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+            {compareIds.length > 0 && (
+              <button
+                type="button"
+                onClick={() => onNavigateTab('compare')}
+                className="text-xs font-medium text-blue-700 hover:text-blue-800 hover:underline cursor-pointer whitespace-nowrap"
+              >
+                Compare {compareIds.length} selected →
+              </button>
+            )}
             <button
               type="button"
-              onClick={() => onNavigateTab('compare')}
-              className="text-xs font-medium text-blue-700 hover:text-blue-800 hover:underline cursor-pointer whitespace-nowrap self-start sm:self-auto"
+              onClick={onExportCsv}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] text-xs font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
             >
-              Compare {compareIds.length} selected →
+              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+              Export CSV
             </button>
-          )}
+          </div>
         </div>
 
         <div className="overflow-x-auto">

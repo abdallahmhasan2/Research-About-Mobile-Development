@@ -28,7 +28,7 @@ export function LanguageDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end"
+      className="fixed inset-0 z-50 flex items-end sm:items-stretch sm:justify-end"
       role="dialog"
       aria-modal="true"
       aria-labelledby="language-drawer-title"
@@ -38,12 +38,17 @@ export function LanguageDrawer({
         type="button"
         aria-label="Close detail panel"
         onClick={onClose}
-        className="fixed inset-0 bg-slate-900/35 backdrop-blur-[1px] cursor-pointer"
+        className="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] cursor-pointer"
       />
 
-      {/* Drawer Panel */}
-      <aside className="relative z-10 w-full max-w-xl bg-white h-full overflow-y-auto border-l border-slate-200 flex flex-col">
-        <div className="sticky top-0 bg-white/95 backdrop-blur border-b border-slate-200 px-6 py-4 flex items-center justify-between gap-4">
+      {/* Drawer Panel (Bottom sheet on mobile, side drawer on desktop) */}
+      <aside className="relative z-10 w-full sm:max-w-xl bg-white max-h-[90vh] sm:max-h-none sm:h-full rounded-t-3xl sm:rounded-none overflow-y-auto sm:border-l border-slate-200 flex flex-col">
+        {/* Mobile Material 3 grab handle */}
+        <div className="sm:hidden flex justify-center pt-3 pb-1 shrink-0 bg-white sticky top-0 z-20">
+          <div className="w-10 h-1.5 rounded-full bg-slate-300" aria-hidden="true" />
+        </div>
+
+        <div className="sticky top-0 sm:top-0 bg-white/95 backdrop-blur border-b border-slate-200 px-6 py-3 sm:py-4 flex items-center justify-between gap-4 z-10">
           <div className="min-w-0">
             <h2
               id="language-drawer-title"
@@ -60,7 +65,7 @@ export function LanguageDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close panel"
-            className="p-2 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-md transition-colors cursor-pointer shrink-0"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-full transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>

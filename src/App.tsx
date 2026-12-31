@@ -4,14 +4,18 @@
  */
 
 import { useEffect, useState } from 'react';
+import { WifiOff } from 'lucide-react';
 import { COUNTRIES, LANGUAGES, formatUsdRange, getDemandLevel } from './data/marketData';
 import { ActiveTab, AppCategory, LanguageRecord } from './types';
 import { TopBar } from './components/TopBar';
+import { BottomNav } from './components/BottomNav';
 import { OverviewView } from './components/OverviewView';
 import { LanguagesView } from './components/LanguagesView';
 import { CountryExplorerView } from './components/CountryExplorerView';
 import { CompareView } from './components/CompareView';
 import { LanguageDrawer } from './components/LanguageDrawer';
+import { AndroidAppSheet } from './components/AndroidAppSheet';
+import { useOnlineStatus, usePWAInstall } from './hooks/usePWAInstall';
 
 function escapeCsvCell(value: string | number): string {
   const str = String(value);
@@ -29,17 +33,35 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [compareIds, setCompareIds] = useState<string[]>(['swift', 'kotlin', 'dart']);
   const [inspectedLanguage, setInspectedLanguage] = useState<LanguageRecord | null>(null);
+  const [androidSheetOpen, setAndroidSheetOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const isOnline = useOnlineStatus();
+  const { isInstallable, isInstalled, install } = usePWAInstall();
+
+  const handleInstallClick = async () => {
+    if (isInstallable) {
+      const accepted = await install();
+      if (accepted) {
+        showToast('DevAtlas installed to your device');
+      }
+      return;
+    }
+    setAndroidSheetOpen(true);
+  };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && inspectedLanguage) {
-        setInspectedLanguage(null);
+      if (e.key === 'Escape') {
+        if (androidSheetOpen) {
+          setAndroidSheetOpen(false);
+        } else if (inspectedLanguage) {
+          setInspectedLanguage(null);
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [inspectedLanguage]);
+  }, [inspectedLanguage, androidSheetOpen]);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -136,11 +158,13 @@ export default function App() {
       <TopBar
         activeTab={activeTab}
         onSelectTab={setActiveTab}
+        onInstallClick={handleInstallClick}
         onExportCsv={handleExportCsv}
+        isInstalled={isInstalled}
         compareCount={compareIds.length}
       />
 
-      <main className="flex-1 max-w-[1200px] w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+      <main className="flex-1 max-w-[1200px] w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-8 pb-24 md:pb-10">
         {activeTab === 'overview' && (
           <OverviewView
             languages={LANGUAGES}
@@ -154,6 +178,7 @@ export default function App() {
             compareIds={compareIds}
             onToggleCompare={handleToggleCompare}
             onNavigateTab={setActiveTab}
+            onExportCsv={handleExportCsv}
           />
         )}
 
@@ -191,16 +216,35 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-slate-200 bg-white mt-12">
+      <footer className="border-t border-slate-200 bg-white mb-16 md:mb-0">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500">
           <p>
             DevAtlas · Indicative benchmarks reflecting typical mid-level app engineering demand and annual compensation across 10 major hiring hubs.
           </p>
-          <p className="whitespace-nowrap shrink-0">
-            Actual offers vary by seniority, company size, and city.
-          </p>
+          <div className="flex items-center gap-4 shrink-0">
+            <button
+              type="button"
+              onClick={handleExportCsv}
+              className="text-slate-600 hover:text-blue-700 font-medium underline cursor-pointer whitespace-nowrap"
+            >
+              Export CSV
+            </button>
+            <button
+              type="button"
+              onClick={() => setAndroidSheetOpen(true)}
+              className="text-slate-600 hover:text-blue-700 font-medium underline cursor-pointer whitespace-nowrap"
+            >
+              Install Guide
+            </button>
+          </div>
         </div>
       </footer>
+
+      <BottomNav
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
+        compareCount={compareIds.length}
+      />
 
       <LanguageDrawer
         language={inspectedLanguage}
@@ -210,11 +254,28 @@ export default function App() {
         onOpenCompare={() => setActiveTab('compare')}
       />
 
+      <AndroidAppSheet
+        open={androidSheetOpen}
+        onClose={() => setAndroidSheetOpen(false)}
+        onNotify={showToast}
+      />
+
+      {!isOnline && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-20 md:bottom-5 left-4 z-50 inline-flex items-center gap-2 px-3.5 py-2 bg-amber-600 text-white text-xs font-medium rounded-xl shadow-md"
+        >
+          <WifiOff className="w-3.5 h-3.5" aria-hidden="true" />
+          Offline Mode — Using cached data
+        </div>
+      )}
+
       {toastMessage && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 right-5 z-50 px-4 py-2.5 bg-slate-900 text-white text-xs font-medium rounded-md shadow-md"
+          className="fixed bottom-20 md:bottom-5 right-4 z-50 px-4 py-2.5 bg-slate-900 text-white text-xs font-medium rounded-xl shadow-md"
         >
           {toastMessage}
         </div>
