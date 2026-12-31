@@ -1,0 +1,149 @@
+{
+  "entities": {
+    "DevTask": {
+      "title": "DevTask",
+      "description": "Developer task with priority, status, Eisenhower quadrant, and subtasks.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Short task title (1..160 chars)." },
+        "description": { "type": "string", "description": "Optional task notes (0..1000 chars)." },
+        "status": { "type": "string", "enum": ["TODO", "IN_PROGRESS", "DONE"] },
+        "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "URGENT"] },
+        "quadrant": { "type": "string", "enum": ["DO", "SCHEDULE", "DELEGATE", "DROP"] },
+        "tag": { "type": "string", "description": "Optional project/area tag." },
+        "dueDateLabel": { "type": "string", "description": "Optional readable due date label." },
+        "subtasks": { "type": "array", "description": "Up to 20 subtask labels." },
+        "completedSubtasks": { "type": "array", "description": "Up to 20 completed subtask labels." },
+        "pomodoroCount": { "type": "integer", "description": "Completed focus sessions linked to task." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "status", "priority", "quadrant", "createdAt", "updatedAt"]
+    },
+    "DevNote": {
+      "title": "DevNote",
+      "description": "Knowledge base note, ADR, meeting doc, bug log, or retro.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "category": { "type": "string", "enum": ["NOTE", "ADR", "MEETING", "BUG", "RETRO", "SPEC"] },
+        "tags": { "type": "array" },
+        "pinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "title", "content", "category", "pinned", "createdAt", "updatedAt"]
+    },
+    "CodeSnippet": {
+      "title": "CodeSnippet",
+      "description": "Reusable syntax-colored code snippet saved in the developer vault.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "language": { "type": "string" },
+        "code": { "type": "string" },
+        "description": { "type": "string" },
+        "tags": { "type": "array" },
+        "favorite": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "title", "language", "code", "favorite", "createdAt", "updatedAt"]
+    },
+    "JournalEntry": {
+      "title": "JournalEntry",
+      "description": "Daily developer journal entry tracking mood, shipped wins, blockers, and focus.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "mood": { "type": "string", "enum": ["FLOW", "FOCUSED", "STEADY", "TIRED", "BLOCKED"] },
+        "wins": { "type": "string" },
+        "blockers": { "type": "string" },
+        "tomorrowFocus": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "dateKey", "mood", "wins", "blockers", "tomorrowFocus", "createdAt", "updatedAt"]
+    },
+    "DevGoal": {
+      "title": "DevGoal",
+      "description": "Engineering goal or OKR with progress percentage and key results.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "timeframe": { "type": "string" },
+        "progress": { "type": "integer" },
+        "status": { "type": "string", "enum": ["ACTIVE", "COMPLETED", "PAUSED"] },
+        "keyResults": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "title", "timeframe", "progress", "status", "createdAt", "updatedAt"]
+    },
+    "FocusSession": {
+      "title": "FocusSession",
+      "description": "Completed Pomodoro focus or break session log.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "taskTitle": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "mode": { "type": "string", "enum": ["FOCUS", "SHORT_BREAK", "LONG_BREAK"] },
+        "completedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "durationMinutes", "mode", "completedAt"]
+    },
+    "DiagramNode": {
+      "title": "DiagramNode",
+      "description": "Interactive architecture diagram node and its normalized coordinates and links.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "label": { "type": "string" },
+        "nodeType": { "type": "string", "enum": ["SERVICE", "DATABASE", "CLIENT", "API", "NOTE"] },
+        "posX": { "type": "number" },
+        "posY": { "type": "number" },
+        "connections": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "label", "nodeType", "posX", "posY", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/DevTask" },
+      "description": "User-owned developer tasks."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/DevNote" },
+      "description": "User-owned knowledge base notes."
+    },
+    "/users/{userId}/snippets/{snippetId}": {
+      "schema": { "$ref": "#/entities/CodeSnippet" },
+      "description": "User-owned code snippets."
+    },
+    "/users/{userId}/journal/{entryId}": {
+      "schema": { "$ref": "#/entities/JournalEntry" },
+      "description": "User-owned daily developer journal entries."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/DevGoal" },
+      "description": "User-owned engineering goals and OKRs."
+    },
+    "/users/{userId}/focus_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/FocusSession" },
+      "description": "User-owned Pomodoro session history."
+    },
+    "/users/{userId}/diagram_nodes/{nodeId}": {
+      "schema": { "$ref": "#/entities/DiagramNode" },
+      "description": "User-owned architecture diagram canvas nodes."
+    }
+  }
+}

@@ -1,0 +1,232 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidStringList(value, maxSize) {
+      return value is list && value.size() <= maxSize &&
+        (value.size() == 0 || value[0] is string);
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    function isValidDevTask(data, userId) {
+      return data.userId == userId &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        (!('description' in data) || (data.description is string && data.description.size() <= 1000)) &&
+        data.status in ['TODO', 'IN_PROGRESS', 'DONE'] &&
+        data.priority in ['LOW', 'MEDIUM', 'HIGH', 'URGENT'] &&
+        data.quadrant in ['DO', 'SCHEDULE', 'DELEGATE', 'DROP'] &&
+        (!('tag' in data) || (data.tag is string && data.tag.size() <= 40)) &&
+        (!('dueDateLabel' in data) || (data.dueDateLabel is string && data.dueDateLabel.size() <= 40)) &&
+        (!('subtasks' in data) || isValidStringList(data.subtasks, 20)) &&
+        (!('completedSubtasks' in data) || isValidStringList(data.completedSubtasks, 20)) &&
+        (!('pomodoroCount' in data) || (data.pomodoroCount is int && data.pomodoroCount >= 0 && data.pomodoroCount <= 999)) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidDevNote(data, userId) {
+      return data.userId == userId &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.content is string && data.content.size() <= 20000 &&
+        data.category in ['NOTE', 'ADR', 'MEETING', 'BUG', 'RETRO', 'SPEC'] &&
+        (!('tags' in data) || isValidStringList(data.tags, 10)) &&
+        data.pinned is bool &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidCodeSnippet(data, userId) {
+      return data.userId == userId &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.language is string && data.language.size() >= 1 && data.language.size() <= 40 &&
+        data.code is string && data.code.size() >= 1 && data.code.size() <= 15000 &&
+        (!('description' in data) || (data.description is string && data.description.size() <= 500)) &&
+        (!('tags' in data) || isValidStringList(data.tags, 10)) &&
+        data.favorite is bool &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidJournalEntry(data, userId) {
+      return data.userId == userId &&
+        data.dateKey is string && data.dateKey.size() >= 1 && data.dateKey.size() <= 20 &&
+        data.mood in ['FLOW', 'FOCUSED', 'STEADY', 'TIRED', 'BLOCKED'] &&
+        data.wins is string && data.wins.size() <= 4000 &&
+        data.blockers is string && data.blockers.size() <= 4000 &&
+        data.tomorrowFocus is string && data.tomorrowFocus.size() <= 2000 &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidDevGoal(data, userId) {
+      return data.userId == userId &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.timeframe is string && data.timeframe.size() >= 1 && data.timeframe.size() <= 40 &&
+        data.progress is int && data.progress >= 0 && data.progress <= 100 &&
+        data.status in ['ACTIVE', 'COMPLETED', 'PAUSED'] &&
+        (!('keyResults' in data) || isValidStringList(data.keyResults, 15)) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    function isValidFocusSession(data, userId) {
+      return data.userId == userId &&
+        (!('taskTitle' in data) || (data.taskTitle is string && data.taskTitle.size() <= 160)) &&
+        data.durationMinutes is int && data.durationMinutes >= 1 && data.durationMinutes <= 180 &&
+        data.mode in ['FOCUS', 'SHORT_BREAK', 'LONG_BREAK'] &&
+        isValidTimestamp(data.completedAt);
+    }
+
+    function isValidDiagramNode(data, userId) {
+      return data.userId == userId &&
+        data.label is string && data.label.size() >= 1 && data.label.size() <= 60 &&
+        data.nodeType in ['SERVICE', 'DATABASE', 'CLIENT', 'API', 'NOTE'] &&
+        data.posX is number && data.posX >= 0 && data.posX <= 1 &&
+        data.posY is number && data.posY >= 0 && data.posY <= 1 &&
+        (!('connections' in data) || isValidStringList(data.connections, 20)) &&
+        isValidTimestamp(data.createdAt) &&
+        isValidTimestamp(data.updatedAt);
+    }
+
+    match /users/{userId}/tasks/{taskId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(taskId);
+      allow create: if isOwner(userId) &&
+        isValidId(taskId) &&
+        incoming().keys().hasAll(['userId', 'title', 'status', 'priority', 'quadrant', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'title', 'description', 'status', 'priority', 'quadrant', 'tag', 'dueDateLabel', 'subtasks', 'completedSubtasks', 'pomodoroCount', 'createdAt', 'updatedAt']) &&
+        isValidDevTask(incoming(), userId);
+      allow update: if isOwner(userId) &&
+        isValidId(taskId) &&
+        isValidDevTask(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'status', 'priority', 'quadrant', 'tag', 'dueDateLabel', 'subtasks', 'completedSubtasks', 'pomodoroCount', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(taskId);
+    }
+
+    match /users/{userId}/notes/{noteId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(noteId);
+      allow create: if isOwner(userId) &&
+        isValidId(noteId) &&
+        incoming().keys().hasAll(['userId', 'title', 'content', 'category', 'pinned', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'title', 'content', 'category', 'tags', 'pinned', 'createdAt', 'updatedAt']) &&
+        isValidDevNote(incoming(), userId);
+      allow update: if isOwner(userId) &&
+        isValidId(noteId) &&
+        isValidDevNote(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['title', 'content', 'category', 'tags', 'pinned', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(noteId);
+    }
+
+    match /users/{userId}/snippets/{snippetId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(snippetId);
+      allow create: if isOwner(userId) &&
+        isValidId(snippetId) &&
+        incoming().keys().hasAll(['userId', 'title', 'language', 'code', 'favorite', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'title', 'language', 'code', 'description', 'tags', 'favorite', 'createdAt', 'updatedAt']) &&
+        isValidCodeSnippet(incoming(), userId);
+      allow update: if isOwner(userId) &&
+        isValidId(snippetId) &&
+        isValidCodeSnippet(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['title', 'language', 'code', 'description', 'tags', 'favorite', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(snippetId);
+    }
+
+    match /users/{userId}/journal/{entryId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(entryId);
+      allow create: if isOwner(userId) &&
+        isValidId(entryId) &&
+        incoming().keys().hasAll(['userId', 'dateKey', 'mood', 'wins', 'blockers', 'tomorrowFocus', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'dateKey', 'mood', 'wins', 'blockers', 'tomorrowFocus', 'createdAt', 'updatedAt']) &&
+        isValidJournalEntry(incoming(), userId);
+      allow update: if isOwner(userId) &&
+        isValidId(entryId) &&
+        isValidJournalEntry(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['dateKey', 'mood', 'wins', 'blockers', 'tomorrowFocus', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(entryId);
+    }
+
+    match /users/{userId}/goals/{goalId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(goalId);
+      allow create: if isOwner(userId) &&
+        isValidId(goalId) &&
+        incoming().keys().hasAll(['userId', 'title', 'timeframe', 'progress', 'status', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'title', 'timeframe', 'progress', 'status', 'keyResults', 'createdAt', 'updatedAt']) &&
+        isValidDevGoal(incoming(), userId);
+      allow update: if isOwner(userId) &&
+        isValidId(goalId) &&
+        isValidDevGoal(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['title', 'timeframe', 'progress', 'status', 'keyResults', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(goalId);
+    }
+
+    match /users/{userId}/focus_sessions/{sessionId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(sessionId);
+      allow create: if isOwner(userId) &&
+        isValidId(sessionId) &&
+        incoming().keys().hasAll(['userId', 'durationMinutes', 'mode', 'completedAt']) &&
+        incoming().keys().hasOnly(['userId', 'taskTitle', 'durationMinutes', 'mode', 'completedAt']) &&
+        isValidFocusSession(incoming(), userId);
+      allow update: if false;
+      allow delete: if isOwner(userId) && isValidId(sessionId);
+    }
+
+    match /users/{userId}/diagram_nodes/{nodeId} {
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId) && isValidId(nodeId);
+      allow create: if isOwner(userId) &&
+        isValidId(nodeId) &&
+        incoming().keys().hasAll(['userId', 'label', 'nodeType', 'posX', 'posY', 'createdAt', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'label', 'nodeType', 'posX', 'posY', 'connections', 'createdAt', 'updatedAt']) &&
+        isValidDiagramNode(incoming(), userId);
+      allow update: if isOwner(userId) &&
+        isValidId(nodeId) &&
+        isValidDiagramNode(incoming(), userId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['label', 'nodeType', 'posX', 'posY', 'connections', 'updatedAt']);
+      allow delete: if isOwner(userId) && isValidId(nodeId);
+    }
+  }
+}
