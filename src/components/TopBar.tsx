@@ -16,6 +16,7 @@ const NAV_ITEMS: Array<{ id: ActiveTab; label: string }> = [
   { id: 'languages', label: 'Languages' },
   { id: 'countries', label: 'By Country' },
   { id: 'compare', label: 'Compare' },
+  { id: 'workspace', label: 'Workspace' },
 ];
 
 export function TopBar({

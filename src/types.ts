@@ -56,4 +56,4 @@ export interface CountryProfile {
   marketHighlights: string[];
 }
 
-export type ActiveTab = 'overview' | 'languages' | 'countries' | 'compare';
+export type ActiveTab = 'overview' | 'languages' | 'countries' | 'compare' | 'workspace';

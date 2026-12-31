@@ -15,9 +15,12 @@ import { CountryExplorerView } from './components/CountryExplorerView';
 import { CompareView } from './components/CompareView';
 import { LanguageDrawer } from './components/LanguageDrawer';
 import { AndroidAppSheet } from './components/AndroidAppSheet';
+import { WorkspaceView } from './components/WorkspaceView';
+import { loadWorkspace, saveWorkspace } from './data/workspaceStore';
+import { WorkspaceData } from './types/workspace';
 import { useOnlineStatus, usePWAInstall } from './hooks/usePWAInstall';
 
-const VALID_TABS: ActiveTab[] = ['overview', 'languages', 'countries', 'compare'];
+const VALID_TABS: ActiveTab[] = ['overview', 'languages', 'countries', 'compare', 'workspace'];
 
 function readInitialState() {
   const params = new URLSearchParams(window.location.hash.replace(/^#/, ''));
@@ -103,8 +106,14 @@ export default function App() {
   const [inspectedLanguage, setInspectedLanguage] = useState<LanguageRecord | null>(null);
   const [androidSheetOpen, setAndroidSheetOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [workspace, setWorkspace] = useState<WorkspaceData>(() => loadWorkspace());
   const isOnline = useOnlineStatus();
   const { isInstallable, isInstalled, install } = usePWAInstall();
+
+  const handleUpdateWorkspace = (next: WorkspaceData) => {
+    setWorkspace(next);
+    saveWorkspace(next);
+  };
 
   useEffect(() => {
     const state = {
@@ -364,6 +373,14 @@ export default function App() {
             selectedCountryId={selectedCountryId}
             onSelectCountryId={handleSelectCountryLens}
             onInspect={setInspectedLanguage}
+          />
+        )}
+
+        {activeTab === 'workspace' && (
+          <WorkspaceView
+            workspace={workspace}
+            onUpdateWorkspace={handleUpdateWorkspace}
+            onNotify={showToast}
           />
         )}
       </main>

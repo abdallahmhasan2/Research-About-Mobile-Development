@@ -40,6 +40,7 @@ import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Flag
 import androidx.compose.material.icons.rounded.Hub
 import androidx.compose.material.icons.rounded.Link
+import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -169,6 +170,15 @@ fun ToolsHubScreen(
                         onClick = { onSelectTool(com.example.data.ToolDestination.UTILITIES) },
                     )
                 }
+                item {
+                    HubCard(
+                        title = "Job Markets",
+                        subtitle = "10 app languages × 10 countries • Demand & salary benchmarks",
+                        icon = Icons.Rounded.Public,
+                        tint = MaterialTheme.colorScheme.primary,
+                        onClick = { onSelectTool(com.example.data.ToolDestination.MARKETS) },
+                    )
+                }
             }
         } else {
             Row(
@@ -185,6 +195,7 @@ fun ToolsHubScreen(
                 com.example.data.ToolDestination.DIAGRAMS -> DiagramCanvasView(diagramNodes, onSaveNode, onMoveNode, onToggleConnection, onDeleteNode)
                 com.example.data.ToolDestination.GOALS -> GoalsView(goals, onSaveGoal, onDeleteGoal)
                 com.example.data.ToolDestination.UTILITIES -> DevUtilitiesView(onMessage)
+                com.example.data.ToolDestination.MARKETS -> MarketBenchmarksView()
                 else -> Unit
             }
         }

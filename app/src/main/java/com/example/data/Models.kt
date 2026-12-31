@@ -26,6 +26,7 @@ enum class ToolDestination(val label: String) {
     DIAGRAMS("Diagrams"),
     GOALS("Goals"),
     UTILITIES("Dev Utils"),
+    MARKETS("Job Markets"),
 }
 
 enum class TaskStatus(val label: String) {
