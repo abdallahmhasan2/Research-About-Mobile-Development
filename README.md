@@ -13,6 +13,7 @@ DevAtlas is a responsive, installable mobile app market explorer built with Reac
 - Language search and category filtering
 - Side-by-side comparison for up to three languages
 - CSV export for market and language data
+- Developer workspace with tasks, Pomodoro focus sessions, notes, code snippets, goals, and journal tools
 - Installable PWA with offline asset caching
 - Mobile bottom navigation and accessible keyboard controls
 
@@ -44,6 +45,7 @@ Use `npm run check` to run both type checking and the production build.
 ```text
 .github/workflows/  GitHub Pages and release automation
 public/             PWA icons and static public assets
+app/                Native Android application module
 src/
   components/       User interface views and panels
   data/             Language and country benchmark data

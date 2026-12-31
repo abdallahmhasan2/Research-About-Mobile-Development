@@ -5,6 +5,7 @@
 ### Added
 
 - Interactive global app-language demand and salary explorer
+- Developer workspace with tasks, notes, snippets, goals, journal, and focus tools
 - Country-specific hiring market analysis across 10 markets
 - Language search, category filters, and sortable comparison matrix
 - Side-by-side comparison for up to three languages
