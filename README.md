@@ -4,6 +4,8 @@ DevAtlas is a responsive, installable mobile app market explorer built with Reac
 
 **Live website:** https://abdallahmhasan2.github.io/Research-About-Mobile-Development/
 
+[Releases](https://github.com/abdallahmhasan2/Research-About-Mobile-Development/releases) · [Source code](https://github.com/abdallahmhasan2/Research-About-Mobile-Development) · [Report an issue](https://github.com/abdallahmhasan2/Research-About-Mobile-Development/issues)
+
 ## Features
 
 - Interactive demand and salary comparison chart
@@ -34,6 +36,24 @@ npm run preview
 ```
 
 The generated `dist` directory can be hosted by any static web server.
+
+Use `npm run check` to run both type checking and the production build.
+
+## Project structure
+
+```text
+.github/workflows/  GitHub Pages and release automation
+public/             PWA icons and static public assets
+src/
+  components/       User interface views and panels
+  data/             Language and country benchmark data
+  hooks/            PWA installation and connectivity hooks
+  utils/            Utility generators
+  App.tsx           Application state and navigation
+  main.tsx          React entry point
+README.md           Project overview and setup
+CHANGELOG.md        Release history
+```
 
 ## Deployment
 
