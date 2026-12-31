@@ -15,6 +15,10 @@
 - Shareable and persistent filtered views
 - GitHub Pages deployment
 
+### Improved
+
+- Faster Android AI responses with shorter fallback timeouts and a stronger fallback model
+
 ### Data
 
 The included market figures are illustrative benchmarks for educational use and should not be treated as official employment statistics.
