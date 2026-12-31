@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources>
-    <string name="firestore_database_id" translatable="false">ai-studio-android-devatlas-c996b90c-cd0a-4239-9cef-c033aeff5e0d</string>
+    <string name="firestore_database_id" translatable="false">(default)</string>
     <string name="recaptcha_site_key" translatable="false">6LcCa1UuAAAAAHDpvbi_p8C3AFnOqL12ILxXsmPI</string>
 </resources>
