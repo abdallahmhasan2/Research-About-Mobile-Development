@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -11,6 +12,8 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      ARTIFACT_VERSION: ${{ github.event_name == 'push' && github.ref_type == 'tag' && github.ref_name || format('build-{0}', github.run_number) }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -20,21 +23,69 @@ jobs:
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: web/package-lock.json
 
       - name: Install dependencies
         run: npm ci
+        working-directory: web
 
-      - name: Check and build
+      - name: Check and build website
         run: npm run check
+        working-directory: web
 
-      - name: Package release
+      - name: Package website
         run: |
-          cd dist
-          zip -r ../devatlas-${{ github.ref_name }}-web.zip .
-          cd ..
+          cd web/dist
+          zip -r ../../devatlas-${ARTIFACT_VERSION}-web.zip .
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK platform
+        run: sdkmanager --install "platforms;android-37" "build-tools;37.0.0" "platform-tools"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+
+      - name: Create temporary debug signing key
+        run: |
+          keytool -genkeypair -v \
+            -keystore debug.keystore \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -dname "CN=Android Debug,O=Android,C=US" \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000
+
+      - name: Test and build Android app
+        run: gradle --no-daemon :app:testDebugUnitTest :app:assembleDebug
+
+      - name: Package Android APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk devatlas-${ARTIFACT_VERSION}-android-debug.apk
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: devatlas-${{ env.ARTIFACT_VERSION }}
+          path: |
+            devatlas-${{ env.ARTIFACT_VERSION }}-android-debug.apk
+            devatlas-${{ env.ARTIFACT_VERSION }}-web.zip
 
       - name: Publish GitHub Release
+        if: github.event_name == 'push' && github.ref_type == 'tag'
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
-          files: devatlas-${{ github.ref_name }}-web.zip
+          files: |
+            devatlas-${{ env.ARTIFACT_VERSION }}-android-debug.apk
+            devatlas-${{ env.ARTIFACT_VERSION }}-web.zip
